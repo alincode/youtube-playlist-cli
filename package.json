@@ -45,7 +45,7 @@
     "inquirer": "^8.0.0",
     "jsonfile": "^6.1.0",
     "progress": "^2.0.3",
-    "youtube-dl-exec": "^1.1.1",
+    "youtube-dl-exec": "^3.0.0",
     "youtube-playlist-markdown": "^1.4.9",
     "youtube-playlist-summary": "^2.1.6"
   }
