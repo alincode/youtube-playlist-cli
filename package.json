@@ -4,6 +4,7 @@
   "description": "Youtube Playlist CLI",
   "main": "cli.js",
   "scripts": {
+    "test": "node --test",
     "cli": "node cli.js",
     "reactive": "node reactive.js",
     "release": "rm -rf package-lock.json && npm version minor && npm publish",
