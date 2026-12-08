@@ -19,7 +19,7 @@ before(() => {
   cwd = makeTempDir()
 })
 
-after(() => fs.rmSync(cwd, { recursive: true, force: true }))
+after(() => cwd && fs.rmSync(cwd, { recursive: true, force: true }))
 
 test('yp -P prints the videos of a playlist', async () => {
   const { status, stdout } = await yp(['-P', PLAYLIST_ID], { cwd })
