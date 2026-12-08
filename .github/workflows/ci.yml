@@ -35,6 +35,8 @@ jobs:
         with:
           node-version: 22
       - run: npm install --no-audit --no-fund
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - run: npm run test:e2e
         env:
           GOOGLE_API_KEY: ${{ secrets.GOOGLE_API_KEY }}
