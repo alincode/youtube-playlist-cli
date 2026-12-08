@@ -21,6 +21,9 @@ jobs:
         with:
           node-version: ${{ matrix.node-version }}
       - run: npm install --no-audit --no-fund
+        env:
+          # youtube-dl-exec looks up the latest yt-dlp release on the GitHub API
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - run: npm test
 
   e2e:
@@ -32,6 +35,8 @@ jobs:
         with:
           node-version: 22
       - run: npm install --no-audit --no-fund
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - run: npm run test:e2e
         env:
           GOOGLE_API_KEY: ${{ secrets.GOOGLE_API_KEY }}
