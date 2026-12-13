@@ -1,6 +1,5 @@
 #!/usr/bin/env node
 
-const debug = require('debug')('ymr')
 const chalk = require('chalk')
 const figlet = require('figlet')
 const inquirer = require('inquirer')

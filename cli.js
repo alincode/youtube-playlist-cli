@@ -1,5 +1,4 @@
 #!/usr/bin/env node
-const debug = require('debug')('ym')
 const { program } = require('commander')
 const chalk = require('chalk')
 const display = require('./lib/display')
