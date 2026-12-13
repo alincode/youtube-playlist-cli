@@ -64,3 +64,20 @@ exports.show = (t, title, content, { lang = 'markdown', render = false, preview 
     `<details><summary><b>${title}</b> (${lines.length} lines)</summary>\n\n${body}\n\n</details>\n\n`
   )
 }
+
+// The shape of a JSON value: keys and types, without the data.
+// Arrays show how many entries they have and the shape of the first one.
+const shape = (value, indent = '') => {
+  const next = indent + '  '
+  if (Array.isArray(value)) {
+    if (value.length === 0) return '[]'
+    return `[ ${value.length} × ${shape(value[0], indent)} ]`
+  }
+  if (value && typeof value === 'object') {
+    const keys = Object.keys(value)
+    const body = keys.map((k) => `${next}"${k}": ${shape(value[k], next)}`)
+    return `{\n${body.join(',\n')}\n${indent}}`
+  }
+  return value === null ? 'null' : typeof value
+}
+exports.shape = shape
