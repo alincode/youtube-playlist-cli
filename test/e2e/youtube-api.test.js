@@ -43,10 +43,15 @@ test('yp -j writes the playlist as JSON', async (t) => {
   assert.equal(status, 0)
   const json = fs.readFileSync(path.join(cwd, `${PLAYLIST_ID}.json`), 'utf8')
   const playlist = JSON.parse(json)
-  show(t, `yp -j ${PLAYLIST_ID} → ${PLAYLIST_ID}.json`, JSON.stringify(playlist, null, 2), {
-    lang: 'json',
-    preview: shape(playlist),
-  })
+  show(
+    t,
+    `yp -j ${PLAYLIST_ID} → ${PLAYLIST_ID}.json`,
+    JSON.stringify(playlist, null, 2),
+    {
+      lang: 'json',
+      preview: shape(playlist),
+    }
+  )
   assert.ok(playlist.playlistTitle)
   assert.ok(playlist.items.length > 0)
   assert.match(playlist.items[0].videoUrl, /^https:\/\/www\.youtube\.com\//)
@@ -55,18 +60,28 @@ test('yp -j writes the playlist as JSON', async (t) => {
 test('yp -p writes the playlist as a Markdown table', async (t) => {
   const { status } = await yp(['-p', PLAYLIST_ID], { cwd })
   assert.equal(status, 0)
-  const md = fs.readFileSync(path.join(cwd, `playlist-${PLAYLIST_ID}.md`), 'utf8')
-  show(t, `yp -p ${PLAYLIST_ID} → playlist-${PLAYLIST_ID}.md`, md, { render: true })
+  const md = fs.readFileSync(
+    path.join(cwd, `playlist-${PLAYLIST_ID}.md`),
+    'utf8'
+  )
+  show(t, `yp -p ${PLAYLIST_ID} → playlist-${PLAYLIST_ID}.md`, md, {
+    render: true,
+  })
   assert.match(md, /^#### \[.+\]\(.+\) created by \[.+\]\(.+\)$/m)
   assert.match(md, /^\| title +\| Published At \|$/m)
-  assert.match(md, /^\| \[.+\]\(https:\/\/www\.youtube\.com\/.+\) \| \d{4}-\d{2}-\d{2} +\|$/m)
+  assert.match(
+    md,
+    /^\| \[.+\]\(https:\/\/www\.youtube\.com\/.+\) \| \d{4}-\d{2}-\d{2} +\|$/m
+  )
 })
 
 test('yp -c writes every playlist of a channel as Markdown', async (t) => {
   const { status } = await yp(['-c', CHANNEL_ID], { cwd })
   assert.equal(status, 0)
   const md = fs.readFileSync(path.join(cwd, `channel-${CHANNEL_ID}.md`), 'utf8')
-  show(t, `yp -c ${CHANNEL_ID} → channel-${CHANNEL_ID}.md`, md, { render: true })
+  show(t, `yp -c ${CHANNEL_ID} → channel-${CHANNEL_ID}.md`, md, {
+    render: true,
+  })
   assert.match(md, /^### \[.+\]\(.+\)/)
   assert.match(md, /^#### \[.+\]\(.+\) created by/m)
 })

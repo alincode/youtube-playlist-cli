@@ -44,41 +44,60 @@ function runCli(args, env = {}) {
   return { ...result, ytArgs }
 }
 
-test('yp -D downloads one video into DOWNLOAD_FOLDER', { skip: isWindows }, () => {
-  const { status, ytArgs, stdout } = runCli(['-D', 'abc123'])
-  assert.equal(status, 0)
-  assert.deepEqual(ytArgs, [
-    '--output',
-    path.join(downloadDir, '%(title)s [%(id)s].%(ext)s'),
-    '--',
-    'https://www.youtube.com/watch?v=abc123',
-  ])
-  assert.match(stdout, /Download is done/)
-})
+test(
+  'yp -D downloads one video into DOWNLOAD_FOLDER',
+  { skip: isWindows },
+  () => {
+    const { status, ytArgs, stdout } = runCli(['-D', 'abc123'])
+    assert.equal(status, 0)
+    assert.deepEqual(ytArgs, [
+      '--output',
+      path.join(downloadDir, '%(title)s [%(id)s].%(ext)s'),
+      '--',
+      'https://www.youtube.com/watch?v=abc123',
+    ])
+    assert.match(stdout, /Download is done/)
+  }
+)
 
-test('yp -d downloads a playlist into a folder named after it', { skip: isWindows }, () => {
-  const { status, ytArgs } = runCli(['-d', 'PLxyz'])
-  assert.equal(status, 0)
-  assert.deepEqual(ytArgs, [
-    '--output',
-    path.join(
-      downloadDir,
-      '%(playlist_title)s/%(playlist_index)03d - %(title)s [%(id)s].%(ext)s'
-    ),
-    '--',
-    'https://www.youtube.com/playlist?list=PLxyz',
-  ])
-})
+test(
+  'yp -d downloads a playlist into a folder named after it',
+  { skip: isWindows },
+  () => {
+    const { status, ytArgs } = runCli(['-d', 'PLxyz'])
+    assert.equal(status, 0)
+    assert.deepEqual(ytArgs, [
+      '--output',
+      path.join(
+        downloadDir,
+        '%(playlist_title)s/%(playlist_index)03d - %(title)s [%(id)s].%(ext)s'
+      ),
+      '--',
+      'https://www.youtube.com/playlist?list=PLxyz',
+    ])
+  }
+)
 
-test('falls back to the current folder when DOWNLOAD_FOLDER is unset', { skip: isWindows }, () => {
-  const { ytArgs } = runCli(['-D', 'abc123'], { DOWNLOAD_FOLDER: '' })
-  assert.equal(ytArgs[1], path.join(process.cwd(), '%(title)s [%(id)s].%(ext)s'))
-})
+test(
+  'falls back to the current folder when DOWNLOAD_FOLDER is unset',
+  { skip: isWindows },
+  () => {
+    const { ytArgs } = runCli(['-D', 'abc123'], { DOWNLOAD_FOLDER: '' })
+    assert.equal(
+      ytArgs[1],
+      path.join(process.cwd(), '%(title)s [%(id)s].%(ext)s')
+    )
+  }
+)
 
-test('exits with a non-zero code when yt-dlp fails', { skip: isWindows }, () => {
-  const { status } = runCli(['-D', 'abc123'], { STUB_FAIL: '1' })
-  assert.equal(status, 1)
-})
+test(
+  'exits with a non-zero code when yt-dlp fails',
+  { skip: isWindows },
+  () => {
+    const { status } = runCli(['-D', 'abc123'], { STUB_FAIL: '1' })
+    assert.equal(status, 1)
+  }
+)
 
 test('yp -u runs yt-dlp --update', { skip: isWindows }, () => {
   const { status, ytArgs, stdout } = runCli(['-u'])
@@ -87,26 +106,40 @@ test('yp -u runs yt-dlp --update', { skip: isWindows }, () => {
   assert.match(stdout, /yt-dlp is up to date/)
 })
 
-test('yp --update exits with the yt-dlp exit code on failure', { skip: isWindows }, () => {
-  const { status } = runCli(['--update'], { STUB_FAIL: '1' })
-  assert.equal(status, 2)
-})
+test(
+  'yp --update exits with the yt-dlp exit code on failure',
+  { skip: isWindows },
+  () => {
+    const { status } = runCli(['--update'], { STUB_FAIL: '1' })
+    assert.equal(status, 2)
+  }
+)
 
-test('yp --update fails clearly when yt-dlp is missing', { skip: isWindows }, () => {
-  const { status, stdout } = runCli(['--update'], {
-    YOUTUBE_DL_DIR: path.join(stubDir, 'missing'),
-  })
-  assert.equal(status, 1)
-  assert.match(stdout, /Cannot run yt-dlp/)
-})
+test(
+  'yp --update fails clearly when yt-dlp is missing',
+  { skip: isWindows },
+  () => {
+    const { status, stdout } = runCli(['--update'], {
+      YOUTUBE_DL_DIR: path.join(stubDir, 'missing'),
+    })
+    assert.equal(status, 1)
+    assert.match(stdout, /Cannot run yt-dlp/)
+  }
+)
 
-test('npm install puts a working yt-dlp binary in place', {
-  skip: process.env.YOUTUBE_DL_SKIP_DOWNLOAD ? 'yt-dlp download skipped' : false,
-}, () => {
-  const { YOUTUBE_DL_PATH } = require('youtube-dl-exec').constants
-  const { status, stdout } = spawnSync(YOUTUBE_DL_PATH, ['--version'], {
-    encoding: 'utf8',
-  })
-  assert.equal(status, 0)
-  assert.match(stdout.trim(), /^\d{4}\.\d{2}\.\d{2}/)
-})
+test(
+  'npm install puts a working yt-dlp binary in place',
+  {
+    skip: process.env.YOUTUBE_DL_SKIP_DOWNLOAD
+      ? 'yt-dlp download skipped'
+      : false,
+  },
+  () => {
+    const { YOUTUBE_DL_PATH } = require('youtube-dl-exec').constants
+    const { status, stdout } = spawnSync(YOUTUBE_DL_PATH, ['--version'], {
+      encoding: 'utf8',
+    })
+    assert.equal(status, 0)
+    assert.match(stdout.trim(), /^\d{4}\.\d{2}\.\d{2}/)
+  }
+)
