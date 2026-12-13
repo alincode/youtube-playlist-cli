@@ -1,0 +1,62 @@
+const { test } = require('node:test')
+const assert = require('node:assert/strict')
+const { spawn, spawnSync } = require('node:child_process')
+const path = require('node:path')
+
+const CLI = path.join(__dirname, '..', 'cli.js')
+const YPR = path.join(__dirname, '..', 'reactive.js')
+
+function runCli(args, env = {}) {
+  return spawnSync(process.execPath, [CLI, ...args], {
+    encoding: 'utf8',
+    env: { ...process.env, ...env },
+  })
+}
+
+test('yp --help lists every command option', () => {
+  const { status, stdout } = runCli(['--help'])
+  assert.equal(status, 0)
+  for (const flag of [
+    '--channel',
+    '--output-channel',
+    '--playlist',
+    '--output-playlist',
+    '--json',
+    '--download-playlist',
+    '--download-video',
+  ]) {
+    assert.match(stdout, new RegExp(flag))
+  }
+})
+
+test('yp --version prints a version', () => {
+  const { status, stdout } = runCli(['--version'])
+  assert.equal(status, 0)
+  assert.match(stdout.trim(), /^\d+\.\d+\.\d+$/)
+})
+
+test('ypr starts and asks the first question', async () => {
+  const child = spawn(process.execPath, [YPR], { stdio: 'pipe' })
+  let stdout = ''
+  child.stdout.on('data', (d) => (stdout += d))
+  try {
+    await new Promise((resolve, reject) => {
+      const timer = setTimeout(
+        () => reject(new Error(`ypr did not ask for the API key:\n${stdout}`)),
+        10000
+      )
+      child.stdout.on('data', () => {
+        if (stdout.includes("What's your Google API key?")) {
+          clearTimeout(timer)
+          resolve()
+        }
+      })
+      child.on('exit', (code) => {
+        clearTimeout(timer)
+        reject(new Error(`ypr exited with ${code}:\n${stdout}`))
+      })
+    })
+  } finally {
+    child.kill()
+  }
+})
