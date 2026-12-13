@@ -25,6 +25,8 @@ jobs:
 
   e2e:
     # Runs the real `yp` commands against YouTube.
+    # Pull requests from forks and Dependabot get no secrets, so skip them.
+    if: github.event_name == 'push' || (github.event.pull_request.head.repo.full_name == github.repository && github.actor != 'dependabot[bot]')
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
