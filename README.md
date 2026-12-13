@@ -16,7 +16,10 @@ It is a Youtube CLI tool to help you do many things.
 
 ### Requirements
 
-- node 8.x.x
+- Node.js 22 or later
+- Python 3.11 or later available as `python3` (macOS and Linux only; needed by [yt-dlp](https://github.com/yt-dlp/yt-dlp), which is used for downloading)
+
+Downloads use yt-dlp, which is installed automatically with this package. To use a yt-dlp you already installed, set `YOUTUBE_DL_DIR` to its folder. If `DOWNLOAD_FOLDER` is not set, files are saved to the current folder.
 
 ### Install
 
