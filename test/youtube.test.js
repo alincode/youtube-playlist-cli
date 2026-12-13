@@ -75,12 +75,22 @@ test('getPlaylists returns the channel and its playlists', async (t) => {
   })
 })
 
+test('getPlaylists follows every page of playlists', async (t) => {
+  mockFetch(t)
+  const playlists = await client().getPlaylists('UC1')
+  assert.deepEqual(
+    playlists.items.map((item) => item.playlistId),
+    ['PL1', 'PL3', 'PL2']
+  )
+})
+
 test('getSummary leaves out empty playlists', async (t) => {
   mockFetch(t)
   const summary = await client().getSummary('UC1')
-  const titles = summary.items.map((playlist) => playlist.playlistTitle)
-  assert.ok(titles.includes('First'))
-  assert.ok(!titles.includes('Empty'))
+  assert.deepEqual(
+    summary.items.map((playlist) => playlist.playlistTitle),
+    ['First', 'Second | list']
+  )
 })
 
 test('rejects when the API answers with an error', async (t) => {

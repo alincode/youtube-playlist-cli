@@ -72,5 +72,6 @@ test('generatorAll writes channel-<id>.md without empty playlists', async (t) =>
     /^### \[My Channel\]\(https:\/\/www\.youtube\.com\/channel\/UC1\)/
   )
   assert.match(md, /#### \[First\]/)
+  assert.match(md, /#### \[Second \| list\]/)
   assert.doesNotMatch(md, /Empty/)
 })
