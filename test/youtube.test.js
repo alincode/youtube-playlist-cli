@@ -83,10 +83,26 @@ test('getSummary leaves out empty playlists', async (t) => {
   assert.ok(!titles.includes('Empty'))
 })
 
-test('rejects when the API answers with an error', async (t) => {
+test('reports the YouTube API error message', async (t) => {
   mockFetch(t, {
     status: 400,
     body: { error: { message: 'API key not valid.' } },
   })
-  await assert.rejects(client().getChannel('UC1'), /status code 400/)
+  await assert.rejects(
+    client().getChannel('UC1'),
+    /YouTube API error 400: API key not valid\./
+  )
+})
+
+test('reports an unknown channel ID', async (t) => {
+  mockFetch(t, { body: { items: [] } })
+  await assert.rejects(client().getChannel('UCX'), /channel not found: UCX/)
+})
+
+test('reports an unknown playlist ID', async (t) => {
+  mockFetch(t, { body: { pageInfo: { totalResults: 0 }, items: [] } })
+  await assert.rejects(
+    client().getPlaylistItems('PLX'),
+    /playlist not found: PLX/
+  )
 })
