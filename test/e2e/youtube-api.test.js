@@ -41,8 +41,14 @@ test('yp -j writes the playlist as JSON', async (t) => {
   const { status } = await yp(['-j', PLAYLIST_ID], { cwd })
   assert.equal(status, 0)
   const json = fs.readFileSync(path.join(cwd, `${PLAYLIST_ID}.json`), 'utf8')
-  show(t, `yp -j ${PLAYLIST_ID} → ${PLAYLIST_ID}.json`, json, { lang: 'json' })
   const playlist = JSON.parse(json)
+  show(t, `yp -j ${PLAYLIST_ID} → ${PLAYLIST_ID}.json`, JSON.stringify(playlist, null, 2), {
+    lang: 'json',
+    preview: [
+      `${playlist.channelTitle} : ${playlist.playlistTitle} (${playlist.total} videos)`,
+      ...playlist.items.map((item) => `* ${item.title} → ${item.videoUrl}`),
+    ].join('\n'),
+  })
   assert.ok(playlist.playlistTitle)
   assert.ok(playlist.items.length > 0)
   assert.match(playlist.items[0].videoUrl, /^https:\/\/www\.youtube\.com\//)
