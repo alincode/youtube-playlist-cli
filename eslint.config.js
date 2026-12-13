@@ -5,8 +5,9 @@ const prettier = require('eslint-config-prettier')
 module.exports = [
   js.configs.recommended,
   {
+    // Without these, ESLint treats every .js file as an ES module with no
+    // globals, and reports require, module, process, console, ... as undefined.
     languageOptions: {
-      ecmaVersion: 2024,
       sourceType: 'commonjs',
       globals: globals.node,
     },
