@@ -35,19 +35,26 @@ exports.requireApiKey = () => {
   }
 }
 
-const PREVIEW_LINES = 10
+const PREVIEW_ITEMS = 5
+
+// A video or playlist row: a Markdown list item or table row with a link.
+const isItem = (line) =>
+  (/^\* /.test(line) && !/^\* video count:/.test(line)) || /^\| \[/.test(line)
 
 // Show what a command produced, so a person can check it by eye:
-// a short preview in the test log, and the full result in the
-// GitHub Actions job summary when running in CI.
+// a preview in the test log (up to 5 videos or playlists), and the full
+// result in the GitHub Actions job summary when running in CI.
 exports.show = (t, title, content, { lang = 'markdown', render = false, preview } = {}) => {
   content = content.trim()
   const lines = content.split('\n')
   const shown = (preview ?? content).split('\n').filter((l) => l.trim())
-  for (const line of shown.slice(0, PREVIEW_LINES)) t.diagnostic(line)
-  if (shown.length > PREVIEW_LINES) {
-    t.diagnostic(`… (${shown.length - PREVIEW_LINES} more lines)`)
+  const total = shown.filter(isItem).length
+  let items = 0
+  for (const line of shown) {
+    if (isItem(line) && ++items > PREVIEW_ITEMS) break
+    t.diagnostic(line)
   }
+  if (total > PREVIEW_ITEMS) t.diagnostic(`… (${total - PREVIEW_ITEMS} more)`)
 
   const summary = process.env.GITHUB_STEP_SUMMARY
   if (!summary) return
