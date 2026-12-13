@@ -24,6 +24,7 @@ test('yp --help lists every command option', () => {
     '--json',
     '--download-playlist',
     '--download-video',
+    '--update',
   ]) {
     assert.match(stdout, new RegExp(flag))
   }

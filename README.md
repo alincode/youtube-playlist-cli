@@ -82,6 +82,14 @@ yp -d PL16WqdAj66SCOdL6XIFbke-XQg2GW_Avg
 yp -D PL16WqdAj66SCOdL6XIFbke-XQg2GW_Avg
 ```
 
+If downloads start failing, YouTube has probably changed something. Update yt-dlp and try again:
+
+```
+yp --update
+```
+
+If `yp` was installed globally with `sudo`, run `sudo yp --update`.
+
 ### Usage via reactive mode
 
 ![](assets/reactive.png)
