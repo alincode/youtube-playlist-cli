@@ -34,3 +34,24 @@ exports.requireApiKey = () => {
     )
   }
 }
+
+const PREVIEW_LINES = 8
+
+// Show what a command produced, so a person can check it by eye:
+// a short preview in the test log, and the full result in the
+// GitHub Actions job summary when running in CI.
+exports.show = (t, title, content, { lang = 'markdown', render = false } = {}) => {
+  const lines = content.trimEnd().split('\n')
+  for (const line of lines.slice(0, PREVIEW_LINES)) t.diagnostic(line)
+  if (lines.length > PREVIEW_LINES) {
+    t.diagnostic(`… (${lines.length - PREVIEW_LINES} more lines)`)
+  }
+
+  const summary = process.env.GITHUB_STEP_SUMMARY
+  if (!summary) return
+  const body = render ? content : '```' + lang + '\n' + content.trimEnd() + '\n```'
+  fs.appendFileSync(
+    summary,
+    `<details><summary><b>${title}</b> (${lines.length} lines)</summary>\n\n${body}\n\n</details>\n\n`
+  )
+}
