@@ -11,6 +11,7 @@ const {
   yp,
   requireApiKey,
   show,
+  shape,
 } = require('./helpers')
 
 let cwd
@@ -44,10 +45,7 @@ test('yp -j writes the playlist as JSON', async (t) => {
   const playlist = JSON.parse(json)
   show(t, `yp -j ${PLAYLIST_ID} → ${PLAYLIST_ID}.json`, JSON.stringify(playlist, null, 2), {
     lang: 'json',
-    preview: [
-      `${playlist.channelTitle} : ${playlist.playlistTitle} (${playlist.total} videos)`,
-      ...playlist.items.map((item) => `* ${item.title} → ${item.videoUrl}`),
-    ].join('\n'),
+    preview: shape(playlist),
   })
   assert.ok(playlist.playlistTitle)
   assert.ok(playlist.items.length > 0)
