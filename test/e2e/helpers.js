@@ -9,8 +9,7 @@ const CLI = path.join(__dirname, '..', '..', 'cli.js')
 exports.PLAYLIST_ID = 'PLrG78JjvL7hWqX2FW54Ck8UP45fbWQXcu'
 exports.CHANNEL_ID = 'UCJi9ZAuo99MqMuJUXiJjpsA'
 
-exports.makeTempDir = () =>
-  fs.mkdtempSync(path.join(os.tmpdir(), 'yp-e2e-'))
+exports.makeTempDir = () => fs.mkdtempSync(path.join(os.tmpdir(), 'yp-e2e-'))
 
 // Run the real `yp` command in `cwd`, the way a user would.
 exports.yp = (args, { cwd, env = {} } = {}) =>
@@ -44,7 +43,12 @@ const isItem = (line) =>
 // Show what a command produced, so a person can check it by eye:
 // a preview in the test log (up to 5 videos or playlists), and the full
 // result in the GitHub Actions job summary when running in CI.
-exports.show = (t, title, content, { lang = 'markdown', render = false, preview } = {}) => {
+exports.show = (
+  t,
+  title,
+  content,
+  { lang = 'markdown', render = false, preview } = {}
+) => {
   content = content.trim()
   const lines = content.split('\n')
   const shown = (preview ?? content).split('\n').filter((l) => l.trim())
