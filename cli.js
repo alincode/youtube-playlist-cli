@@ -20,6 +20,7 @@ program
   .option('-j, --json <playlist_id>', 'generate json a playlist')
   .option('-d, --download-playlist <playlist_id>', 'download playlist')
   .option('-D, --download-video <video_id>', 'download video')
+  .option('-u, --update', 'update yt-dlp, which is used for downloading')
 
 program.parse(process.argv)
 const options = program.opts()
@@ -31,7 +32,9 @@ let config = {
 // console.log('options:\n', options)
 console.log('\n')
 
-if (options.json) {
+if (options.update) {
+  download.update()
+} else if (options.json) {
   jsonFormat.playlistItem(config, options.json)
 } else if (options.downloadPlaylist) {
   download.playlist(options.downloadPlaylist)

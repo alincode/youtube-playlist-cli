@@ -80,6 +80,26 @@ test('exits with a non-zero code when yt-dlp fails', { skip: isWindows }, () => 
   assert.equal(status, 1)
 })
 
+test('yp -u runs yt-dlp --update', { skip: isWindows }, () => {
+  const { status, ytArgs, stdout } = runCli(['-u'])
+  assert.equal(status, 0)
+  assert.deepEqual(ytArgs, ['--update'])
+  assert.match(stdout, /yt-dlp is up to date/)
+})
+
+test('yp --update exits with the yt-dlp exit code on failure', { skip: isWindows }, () => {
+  const { status } = runCli(['--update'], { STUB_FAIL: '1' })
+  assert.equal(status, 2)
+})
+
+test('yp --update fails clearly when yt-dlp is missing', { skip: isWindows }, () => {
+  const { status, stdout } = runCli(['--update'], {
+    YOUTUBE_DL_DIR: path.join(stubDir, 'missing'),
+  })
+  assert.equal(status, 1)
+  assert.match(stdout, /Cannot run yt-dlp/)
+})
+
 test('npm install puts a working yt-dlp binary in place', {
   skip: process.env.YOUTUBE_DL_SKIP_DOWNLOAD ? 'yt-dlp download skipped' : false,
 }, () => {
