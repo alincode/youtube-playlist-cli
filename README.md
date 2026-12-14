@@ -154,7 +154,7 @@ Create a GitHub release. The `Publish` workflow then runs the tests and publishe
 
 ## Changelog
 
-### Unreleased
+### 2.1.0
 
 - Downloads show `yp`'s own progress display instead of yt-dlp's log: one bar per video (video and audio together) with size, speed and time left, `1/5` numbers for playlists, `↷ already downloaded` for files that exist, and a summary at the end.
 - `-p`, `-c` and `-j` say what they wrote: the playlist or channel title, how many videos (and playlists) and the full path of the file.
