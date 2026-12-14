@@ -56,6 +56,10 @@ test(
       path.join(downloadDir, '%(title)s [%(id)s].%(ext)s'),
       '--ffmpeg-location',
       FFMPEG,
+      '--format-sort',
+      'vcodec:h264,res,acodec:aac',
+      '--merge-output-format',
+      'mp4',
       '--',
       'https://www.youtube.com/watch?v=abc123',
     ])
@@ -77,6 +81,10 @@ test(
       ),
       '--ffmpeg-location',
       FFMPEG,
+      '--format-sort',
+      'vcodec:h264,res,acodec:aac',
+      '--merge-output-format',
+      'mp4',
       '--',
       'https://www.youtube.com/playlist?list=PLxyz',
     ])
