@@ -160,6 +160,7 @@ Create a GitHub release. The `Publish` workflow then runs the tests and publishe
 - `-p`, `-c` and `-j` say what they wrote: the playlist or channel title, how many videos (and playlists) and the full path of the file.
 - Fixed: `yp` without options crashed instead of printing the help.
 - Fixed: `yp --version` printed `0.0.1` instead of the package version.
+- Fixed: `-j` reported success before the file was written, crashed on API errors, and exited with code 0 when writing failed.
 - Clearer `yp --help` text.
 - yt-dlp uses the Node.js that runs `yp` to solve YouTube's JavaScript challenges, so it no longer warns about a missing JavaScript runtime.
 
