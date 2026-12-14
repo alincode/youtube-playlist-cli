@@ -60,6 +60,8 @@ test(
       'vcodec:h264,res,acodec:aac',
       '--merge-output-format',
       'mp4',
+      '--js-runtimes',
+      `node:${process.execPath}`,
       '--',
       'https://www.youtube.com/watch?v=abc123',
     ])
@@ -85,6 +87,8 @@ test(
       'vcodec:h264,res,acodec:aac',
       '--merge-output-format',
       'mp4',
+      '--js-runtimes',
+      `node:${process.execPath}`,
       '--',
       'https://www.youtube.com/playlist?list=PLxyz',
     ])
