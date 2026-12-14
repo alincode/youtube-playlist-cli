@@ -18,7 +18,7 @@ It is a Youtube CLI tool to help you do many things.
 - Node.js 22 or later
 - Python 3.11 or later available as `python3` (macOS and Linux only; needed by [yt-dlp](https://github.com/yt-dlp/yt-dlp), which is used for downloading)
 
-Downloads use yt-dlp, which is installed automatically with this package. To use a yt-dlp you already installed, set `YOUTUBE_DL_DIR` to its folder. If `DOWNLOAD_FOLDER` is not set, files are saved to the current folder.
+Downloads use yt-dlp and ffmpeg (to merge the video and audio streams), which are both installed automatically with this package. To use a yt-dlp you already installed, set `YOUTUBE_DL_DIR` to its folder. If `DOWNLOAD_FOLDER` is not set, files are saved to the current folder.
 
 ### Install
 
@@ -126,6 +126,7 @@ Create a GitHub release. The `Publish` workflow then runs the tests and publishe
 - **Breaking:** needs Node.js 22 or later. Downloads need Python 3.11 or later on macOS and Linux.
 - **Breaking:** downloads use [yt-dlp](https://github.com/yt-dlp/yt-dlp) instead of youtube-dl, which no longer works with YouTube. Files are named `<title> [<id>].<ext>`; playlist downloads go into a folder named after the playlist.
 - New: `yp --update` updates yt-dlp.
+- ffmpeg is bundled (via ffmpeg-static), so high-quality downloads come out as one file with sound.
 - `-c` and `-C` now include every playlist of a channel, not only the first 50.
 - `-p` and `-c` report "done" only after the file is written, and failed commands exit with code 1.
 - Clearer error messages, for example `Channel not found: <id>`.
