@@ -121,6 +121,11 @@ Create a GitHub release. The `Publish` workflow then runs the tests and publishe
 
 ### Changelog
 
+#### Unreleased
+
+- Downloads show `yp`'s own progress display instead of yt-dlp's log: one bar per video (video and audio together) with size, speed and time left, `1/5` numbers for playlists, `↷ already downloaded` for files that exist, and a summary at the end.
+- yt-dlp uses the Node.js that runs `yp` to solve YouTube's JavaScript challenges, so it no longer warns about a missing JavaScript runtime.
+
 #### 2.0.0
 
 - **Breaking:** needs Node.js 22 or later. Downloads need Python 3.11 or later on macOS and Linux.
