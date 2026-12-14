@@ -65,16 +65,20 @@ If `-c`, `-p`, a download or `--update` fails, `yp` prints the error and exits w
 yp
 
 yp -c UCJi9ZAuo99MqMuJUXiJjpsA
-yp -C UCJi9ZAuo99MqMuJUXiJjpsA
-
 yp -p PLrG78JjvL7hWqX2FW54Ck8UP45fbWQXcu
 ```
 
 ```
-yp -P PLrG78JjvL7hWqX2FW54Ck8UP45fbWQXcu
+yp -C UCJi9ZAuo99MqMuJUXiJjpsA
 ```
 
-![](assets/example.png)
+![](assets/output-channel.png)
+
+```
+yp -P PL5F7A2QkIJkoZnmsv4-vvd7KQst6YtJQL
+```
+
+![](assets/output-playlist.png)
 
 ```
 yp -j PLrG78JjvL7hWqX2FW54Ck8UP45fbWQXcu
@@ -83,14 +87,22 @@ yp -j PLrG78JjvL7hWqX2FW54Ck8UP45fbWQXcu
 ![](assets/example2.png)
 
 ```
-yp -d PL16WqdAj66SCOdL6XIFbke-XQg2GW_Avg
+yp -D ZEH30xL2vg4
 ```
 
-![](assets/example3.png)
+![](assets/download-video.png)
 
 ```
-yp -D PL16WqdAj66SCOdL6XIFbke-XQg2GW_Avg
+yp -d PL5F7A2QkIJkoZnmsv4-vvd7KQst6YtJQL
 ```
+
+While downloading, each video shows a progress bar with its speed:
+
+![](assets/download-playlist.png)
+
+When it is done, `yp` prints a summary. Videos that are already in the folder are skipped (`↷ already downloaded`).
+
+![](assets/download-playlist-done.png)
 
 If downloads start failing, YouTube has probably changed something. Update yt-dlp and try again:
 
