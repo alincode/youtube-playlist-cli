@@ -1,6 +1,6 @@
 {
   "name": "youtube-playlist-cli",
-  "version": "1.5.4",
+  "version": "2.0.0",
   "description": "Youtube Playlist CLI",
   "main": "cli.js",
   "scripts": {
@@ -9,9 +9,7 @@
     "lint": "eslint . && prettier --check .",
     "format": "prettier --write .",
     "cli": "node cli.js",
-    "reactive": "node reactive.js",
-    "release": "rm -rf package-lock.json && npm version minor && npm publish",
-    "patch": "rm -rf package-lock.json && npm version patch && npm publish"
+    "reactive": "node reactive.js"
   },
   "bin": {
     "ypr": "reactive.js",
@@ -57,5 +55,10 @@
     "eslint-config-prettier": "^10.2.0",
     "globals": "^17.15.0",
     "prettier": "^3.10.2"
-  }
+  },
+  "files": [
+    "cli.js",
+    "reactive.js",
+    "lib"
+  ]
 }

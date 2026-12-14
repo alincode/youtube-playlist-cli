@@ -3,7 +3,6 @@
 ![GitHub package version](https://img.shields.io/github/package-json/v/alincode/youtube-playlist-cli.svg)
 ![node version](https://img.shields.io/node/v/youtube-playlist-cli.svg)
 ![npm downloads](https://img.shields.io/npm/dt/youtube-playlist-cli.svg)
-[![Dependency Status](https://img.shields.io/david/alincode/youtube-playlist-cli.svg?style=flat)](https://david-dm.org/alincode/youtube-playlist-cli)
 
 It is a Youtube CLI tool to help you do many things.
 
@@ -27,29 +26,40 @@ Downloads use yt-dlp, which is installed automatically with this package. To use
 npm install -g youtube-playlist-cli
 ```
 
-#### set your google api key
+#### Set your Google API key
 
-you need to get your API key, if you don't know how to do, maybe this video could help you.
+Playlist and channel commands use the YouTube Data API v3, so they need an API key ([how to get one](https://developers.google.com/youtube/v3/getting-started)). Downloads do not need a key.
 
-[how to create YouTube API Key 2019 - YouTube](https://www.youtube.com/watch?v=3jZ5vnv-LZc)
+macOS and Linux:
 
-then set up env
-
-```
-// for Mac
-export GOOGLE_API_KEY="========== YOUR GOOGLE API KEY =========="
-export DOWNLOAD_FOLDER="/Users/ailinliu/Downloads"
-
-// for Windows
-set GOOGLE_API_KEY="========== YOUR GOOGLE API KEY =========="
-set DOWNLOAD_FOLDER="C:\"
+```sh
+export GOOGLE_API_KEY="YOUR_GOOGLE_API_KEY"
+export DOWNLOAD_FOLDER="$HOME/Downloads" # optional
 ```
 
-[How To Edit System Environment Variables In Windows 10 - YouTube](https://www.youtube.com/watch?v=C-U9SGaNbwY)
+Windows (Command Prompt):
+
+```bat
+set GOOGLE_API_KEY=YOUR_GOOGLE_API_KEY
+set DOWNLOAD_FOLDER=C:\Users\you\Downloads
+```
 
 ### Usage via command mode
 
 ![](assets/cli.png)
+
+| Option                                  | What it does                                           |
+| --------------------------------------- | ------------------------------------------------------ |
+| `-c, --channel <channel_id>`            | Write every playlist of a channel to `channel-<id>.md` |
+| `-C, --output-channel <channel_id>`     | Print every playlist of a channel                      |
+| `-p, --playlist <playlist_id>`          | Write one playlist to `playlist-<id>.md`               |
+| `-P, --output-playlist <playlist_id>`   | Print one playlist                                     |
+| `-j, --json <playlist_id>`              | Write one playlist as JSON                             |
+| `-d, --download-playlist <playlist_id>` | Download every video of a playlist                     |
+| `-D, --download-video <video_id>`       | Download one video                                     |
+| `-u, --update`                          | Update yt-dlp                                          |
+
+If `-c`, `-p`, a download or `--update` fails, `yp` prints the error and exits with a non-zero code.
 
 ```
 yp
@@ -96,16 +106,34 @@ If `yp` was installed globally with `sudo`, run `sudo yp --update`.
 
 `ypr`
 
-### Dev
+### Development
 
+```sh
+npm test          # offline tests (downloads use a stub yt-dlp)
+npm run test:e2e  # real `yp` commands against the YouTube API, needs GOOGLE_API_KEY
+npm run lint      # ESLint and Prettier
+node cli.js -p PLy_eQQ6VGZFwHULlf-jY3HycTqY25kHty
 ```
-node cli.js -p "PLy_eQQ6VGZFwHULlf-jY3HycTqY25kHty"
-```
+
+### Release
+
+Create a GitHub release. The `Publish` workflow then runs the tests and publishes the package to npm with [trusted publishing](https://docs.npmjs.com/trusted-publishers).
+
+### Changelog
+
+#### 2.0.0
+
+- **Breaking:** needs Node.js 22 or later. Downloads need Python 3.11 or later on macOS and Linux.
+- **Breaking:** downloads use [yt-dlp](https://github.com/yt-dlp/yt-dlp) instead of youtube-dl, which no longer works with YouTube. Files are named `<title> [<id>].<ext>`; playlist downloads go into a folder named after the playlist.
+- New: `yp --update` updates yt-dlp.
+- `-c` and `-C` now include every playlist of a channel, not only the first 50.
+- `-p` and `-c` report "done" only after the file is written, and failed commands exit with code 1.
+- Clearer error messages, for example `Channel not found: <id>`.
+- Markdown output is built in; the CLI no longer depends on youtube-playlist-markdown.
 
 ## Relevant Projects
 
 - [youtube-playlist-summary](https://github.com/alincode/youtube-playlist-summary)
-- [youtube-playlist-markdown](https://github.com/alincode/youtube-playlist-markdown)
 
 ## License
 
