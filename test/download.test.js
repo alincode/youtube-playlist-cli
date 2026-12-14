@@ -12,13 +12,14 @@ const isWindows = process.platform === 'win32'
 let stubDir
 let downloadDir
 
-// A stand-in for yt-dlp that prints the arguments it was called with.
+// A stand-in for yt-dlp that prints the arguments it was called with, then
+// STUB_OUTPUT.
 before(() => {
   stubDir = fs.mkdtempSync(path.join(os.tmpdir(), 'yp-stub-'))
   downloadDir = fs.mkdtempSync(path.join(os.tmpdir(), 'yp-dl-'))
   fs.writeFileSync(
     path.join(stubDir, 'yt-dlp'),
-    '#!/bin/sh\nfor a in "$@"; do echo "ARG:$a"; done\n[ "$STUB_FAIL" = 1 ] && exit 2\nexit 0\n',
+    '#!/bin/sh\nfor a in "$@"; do echo "ARG:$a"; done\n[ -n "$STUB_OUTPUT" ] && printf "%s\\n" "$STUB_OUTPUT"\n[ "$STUB_FAIL" = 1 ] && exit 2\nexit 0\n',
     { mode: 0o755 }
   )
 })
@@ -45,6 +46,24 @@ function runCli(args, env = {}) {
   return { ...result, ytArgs }
 }
 
+function progressArgs(nameTemplate) {
+  return [
+    '--quiet',
+    '--progress',
+    '--newline',
+    '--print',
+    `before_dl:[yp] file\t%(filesize,filesize_approx)s\t%(playlist_index)s\t%(n_entries,playlist_count)s\t%(playlist_title)s\t%(filename)s\t${nameTemplate}`,
+    '--print',
+    'after_move:[yp] done',
+    '--progress-template',
+    'download:[yp] progress\t%(info.format_id)s\t%(progress.downloaded_bytes)s\t%(progress.total_bytes,progress.total_bytes_estimate)s\t%(progress.speed)s',
+  ]
+}
+
+// Builds the tab-separated lines that yt-dlp prints for yp.
+const yp = (...fields) => `[yp] ${fields.join('\t')}`
+const MB = 1024 * 1024
+
 test(
   'yp -D downloads one video into DOWNLOAD_FOLDER',
   { skip: isWindows },
@@ -62,10 +81,11 @@ test(
       'mp4',
       '--js-runtimes',
       `node:${process.execPath}`,
+      ...progressArgs('%(title)s [%(id)s].%(ext)s'),
       '--',
       'https://www.youtube.com/watch?v=abc123',
     ])
-    assert.match(stdout, /Download is done/)
+    assert.match(stdout, /Done\. 0 downloaded/)
   }
 )
 
@@ -89,6 +109,7 @@ test(
       'mp4',
       '--js-runtimes',
       `node:${process.execPath}`,
+      ...progressArgs('%(title)s'),
       '--',
       'https://www.youtube.com/playlist?list=PLxyz',
     ])
@@ -113,6 +134,83 @@ test(
   () => {
     const { status } = runCli(['-D', 'abc123'], { STUB_FAIL: '1' })
     assert.equal(status, 1)
+  }
+)
+
+test(
+  'yp -D shows the file name, its size and a summary',
+  { skip: isWindows },
+  () => {
+    const { status, stdout } = runCli(['-D', 'abc123'], {
+      STUB_OUTPUT: [
+        'WARNING: passed through as is',
+        yp('file', 21 * MB, 'NA', 'NA', 'NA', 'NA', 'My Video [abc123].mp4'),
+        yp('progress', 137, 0, 19 * MB, 'NA'),
+        yp('progress', 137, 19 * MB, 19 * MB, MB),
+        yp('progress', 140, 0, 'NA', 'NA'),
+        yp('progress', 140, 2 * MB, 2 * MB, MB),
+        yp('done'),
+      ].join('\n'),
+    })
+    assert.equal(status, 0)
+    const lines = stdout.split('\n').filter((line) => !line.startsWith('ARG:'))
+    const start = lines.indexOf('WARNING: passed through as is')
+    assert.deepEqual(lines.slice(start, start + 3), [
+      'WARNING: passed through as is',
+      '✔ My Video [abc123].mp4  21.0 MB',
+      '',
+    ])
+    assert.match(
+      lines[start + 3],
+      /^✔ Done\. 1 downloaded {2}\(21\.0 MB in \d+:\d\d\)$/
+    )
+  }
+)
+
+test(
+  'yp -d numbers the videos and counts the ones already downloaded',
+  { skip: isWindows },
+  () => {
+    const { status, stdout } = runCli(['-d', 'PLxyz'], {
+      STUB_OUTPUT: [
+        yp(
+          'file',
+          'NA',
+          1,
+          2,
+          'Learning Solidity',
+          '/dl/Learning Solidity/x.mp4',
+          'The Basics'
+        ),
+        yp('progress', 18, 3 * MB, 3 * MB, MB),
+        yp('done'),
+        yp(
+          'file',
+          'NA',
+          2,
+          2,
+          'Learning Solidity',
+          '/dl/Learning Solidity/x.mp4',
+          'Inheritance'
+        ),
+        yp('progress', 18, 'NA', 4 * MB, 'NA'),
+        yp('done'),
+      ].join('\n'),
+    })
+    assert.equal(status, 0)
+    const lines = stdout.split('\n').filter((line) => !line.startsWith('ARG:'))
+    const start = lines.indexOf(
+      'Learning Solidity  2 videos → /dl/Learning Solidity'
+    )
+    assert.deepEqual(lines.slice(start, start + 6), [
+      'Learning Solidity  2 videos → /dl/Learning Solidity',
+      '',
+      '✔ 1/2  The Basics  3.0 MB',
+      '↷ 2/2  Inheritance  already downloaded',
+      '',
+      lines[start + 5],
+    ])
+    assert.match(lines[start + 5], /^✔ Done\. 1 downloaded, 1 skipped /)
   }
 )
 
