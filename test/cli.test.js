@@ -30,6 +30,14 @@ test('yp --help lists every command option', () => {
   }
 })
 
+test('yp without options prints the help', () => {
+  const { status, stdout, stderr } = runCli([])
+  assert.equal(stderr, '')
+  assert.equal(status, 0)
+  assert.match(stdout, /Usage: yp/)
+  assert.match(stdout, /--download-video/)
+})
+
 test('yp --version prints a version', () => {
   const { status, stdout } = runCli(['--version'])
   assert.equal(status, 0)
