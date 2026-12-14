@@ -22,6 +22,10 @@ function useFakeSummary(t, error) {
       if (error) throw error
       await new Promise((resolve) => setTimeout(resolve, 20))
       fs.writeFileSync(`playlist-${id}.md`, 'x')
+      return {
+        file: `playlist-${id}.md`,
+        playlist: { playlistTitle: 'Decipher Dubai 2022', items: [{}, {}, {}] },
+      }
     }
   )
   t.mock.method(
@@ -31,6 +35,13 @@ function useFakeSummary(t, error) {
       if (error) throw error
       await new Promise((resolve) => setTimeout(resolve, 20))
       fs.writeFileSync(`channel-${id}.md`, 'x')
+      return {
+        file: `channel-${id}.md`,
+        summary: {
+          channelTitle: 'Modern Web',
+          items: [{ items: [{}, {}] }, { items: [{}] }],
+        },
+      }
     }
   )
 }
@@ -50,26 +61,32 @@ afterEach(() => {
   process.exitCode = undefined
 })
 
-test('yp -p reports done only after the file is written', async (t) => {
+test('yp -p says which playlist it wrote, how many videos and where', async (t) => {
   useFakeSummary(t)
   await markdown.generatorPlaylist('PL1')
   assert.ok(fs.existsSync(path.join(cwd, 'playlist-PL1.md')))
-  assert.match(output.join('\n'), /Generate a playlists is done/)
+  assert.deepEqual(output, [
+    '✔ Decipher Dubai 2022  3 videos',
+    `  → ${path.join(fs.realpathSync(cwd), 'playlist-PL1.md')}`,
+  ])
   assert.equal(process.exitCode, undefined)
 })
 
-test('yp -c reports done only after the file is written', async (t) => {
+test('yp -c says which channel it wrote, how many playlists and where', async (t) => {
   useFakeSummary(t)
   await markdown.generatorAll('UC1')
   assert.ok(fs.existsSync(path.join(cwd, 'channel-UC1.md')))
-  assert.match(output.join('\n'), /Generate all playlists is done/)
+  assert.deepEqual(output, [
+    '✔ Modern Web  2 playlists, 3 videos',
+    `  → ${path.join(fs.realpathSync(cwd), 'channel-UC1.md')}`,
+  ])
 })
 
 test('an API error is reported and sets a non-zero exit code', async (t) => {
   useFakeSummary(t, new Error('Request failed with status code 403'))
   await markdown.generatorPlaylist('PL1')
   assert.equal(process.exitCode, 1)
-  assert.doesNotMatch(output.join('\n'), /is done/)
+  assert.doesNotMatch(output.join('\n'), /✔/)
   assert.match(output.join('\n'), /status code 403/)
   assert.deepEqual(fs.readdirSync(cwd), [])
 })

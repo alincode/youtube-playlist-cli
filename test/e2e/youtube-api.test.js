@@ -39,8 +39,10 @@ test('yp -C prints the playlists of a channel', async (t) => {
 })
 
 test('yp -j writes the playlist as JSON', async (t) => {
-  const { status } = await yp(['-j', PLAYLIST_ID], { cwd })
+  const { status, stdout } = await yp(['-j', PLAYLIST_ID], { cwd })
   assert.equal(status, 0)
+  assert.match(stdout, /^✔ .+ {2}\d+ videos$/m)
+  assert.match(stdout, new RegExp(`→ .+${PLAYLIST_ID}\\.json$`, 'm'))
   const json = fs.readFileSync(path.join(cwd, `${PLAYLIST_ID}.json`), 'utf8')
   const playlist = JSON.parse(json)
   show(
@@ -58,8 +60,10 @@ test('yp -j writes the playlist as JSON', async (t) => {
 })
 
 test('yp -p writes the playlist as a Markdown table', async (t) => {
-  const { status } = await yp(['-p', PLAYLIST_ID], { cwd })
+  const { status, stdout } = await yp(['-p', PLAYLIST_ID], { cwd })
   assert.equal(status, 0)
+  assert.match(stdout, /^✔ .+ {2}\d+ videos$/m)
+  assert.match(stdout, new RegExp(`→ .+playlist-${PLAYLIST_ID}\\.md$`, 'm'))
   const md = fs.readFileSync(
     path.join(cwd, `playlist-${PLAYLIST_ID}.md`),
     'utf8'
@@ -76,8 +80,10 @@ test('yp -p writes the playlist as a Markdown table', async (t) => {
 })
 
 test('yp -c writes every playlist of a channel as Markdown', async (t) => {
-  const { status } = await yp(['-c', CHANNEL_ID], { cwd })
+  const { status, stdout } = await yp(['-c', CHANNEL_ID], { cwd })
   assert.equal(status, 0)
+  assert.match(stdout, /^✔ .+ {2}\d+ playlists, \d+ videos$/m)
+  assert.match(stdout, new RegExp(`→ .+channel-${CHANNEL_ID}\\.md$`, 'm'))
   const md = fs.readFileSync(path.join(cwd, `channel-${CHANNEL_ID}.md`), 'utf8')
   show(t, `yp -c ${CHANNEL_ID} → channel-${CHANNEL_ID}.md`, md, {
     render: true,
