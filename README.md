@@ -1,40 +1,46 @@
-# Youtube Playlist CLI
+# YouTube Playlist CLI
 
 ![GitHub package version](https://img.shields.io/github/package-json/v/alincode/youtube-playlist-cli.svg)
 ![node version](https://img.shields.io/node/v/youtube-playlist-cli.svg)
 ![npm downloads](https://img.shields.io/npm/dt/youtube-playlist-cli.svg)
 
-It is a Youtube CLI tool to help you do many things.
+A command-line tool for YouTube playlists: list them, save them as Markdown or JSON, and download their videos.
 
-### Feature
+## Features
 
-- It could help you quickly **download the videos**.
-- It could help you quickly review playlist items information
-- It could help you quickly generate **markdown** file.
-- It could help you quickly generate **json** file.
+- **Download** a video or a whole playlist as `.mp4`, with a progress bar.
+- **List** the playlists of a channel, or the videos of a playlist.
+- **Save** a playlist, or every playlist of a channel, as a **Markdown** table.
+- **Save** a playlist as **JSON**.
 
-### Requirements
+## Requirements
 
 - Node.js 22 or later
-- Python 3.11 or later available as `python3` (macOS and Linux only; needed by [yt-dlp](https://github.com/yt-dlp/yt-dlp), which is used for downloading)
+- Python 3.11 or later available as `python3` (macOS and Linux only; needed by [yt-dlp](https://github.com/yt-dlp/yt-dlp), which `yp` uses to download)
 
-Downloads use yt-dlp and ffmpeg (to merge the video and audio streams), which are both installed automatically with this package. To use a yt-dlp you already installed, set `YOUTUBE_DL_DIR` to its folder. If `DOWNLOAD_FOLDER` is not set, files are saved to the current folder.
+yt-dlp and ffmpeg (which merges the video and audio streams) are installed automatically with this package.
 
-### Install
+## Install
 
 ```sh
 npm install -g youtube-playlist-cli
 ```
 
-#### Set your Google API key
+### Set up
 
-Playlist and channel commands use the YouTube Data API v3, so they need an API key ([how to get one](https://developers.google.com/youtube/v3/getting-started)). Downloads do not need a key.
+Listing and saving playlists uses the YouTube Data API v3, so it needs an API key ([how to get one](https://developers.google.com/youtube/v3/getting-started)). Downloads do not need a key.
 
-macOS and Linux:
+| Variable          | Needed for                   | Default                                |
+| ----------------- | ---------------------------- | -------------------------------------- |
+| `GOOGLE_API_KEY`  | `-c`, `-C`, `-p`, `-P`, `-j` | none                                   |
+| `DOWNLOAD_FOLDER` | `-d`, `-D`                   | the current folder                     |
+| `YOUTUBE_DL_DIR`  | `-d`, `-D`, `-u`             | the yt-dlp installed with this package |
+
+macOS and Linux (add the lines to `~/.zshrc` or `~/.bashrc` to keep them):
 
 ```sh
 export GOOGLE_API_KEY="YOUR_GOOGLE_API_KEY"
-export DOWNLOAD_FOLDER="$HOME/Downloads" # optional
+export DOWNLOAD_FOLDER="$HOME/Downloads"
 ```
 
 Windows (Command Prompt):
@@ -44,7 +50,9 @@ set GOOGLE_API_KEY=YOUR_GOOGLE_API_KEY
 set DOWNLOAD_FOLDER=C:\Users\you\Downloads
 ```
 
-### Usage via command mode
+## Usage
+
+Run `yp` without options to see every option:
 
 ![](assets/cli.png)
 
@@ -54,59 +62,84 @@ set DOWNLOAD_FOLDER=C:\Users\you\Downloads
 | `-C, --output-channel <channel_id>`     | Print every playlist of a channel                      |
 | `-p, --playlist <playlist_id>`          | Write one playlist to `playlist-<id>.md`               |
 | `-P, --output-playlist <playlist_id>`   | Print one playlist                                     |
-| `-j, --json <playlist_id>`              | Write one playlist as JSON                             |
+| `-j, --json <playlist_id>`              | Write one playlist to `<id>.json`                      |
 | `-d, --download-playlist <playlist_id>` | Download every video of a playlist                     |
 | `-D, --download-video <video_id>`       | Download one video                                     |
 | `-u, --update`                          | Update yt-dlp                                          |
 
-If `-c`, `-p`, a download or `--update` fails, `yp` prints the error and exits with a non-zero code.
+If a command fails, `yp` prints the error and exits with a non-zero code.
 
-```
-yp
+### List playlists and videos
 
-yp -c UCJi9ZAuo99MqMuJUXiJjpsA
+Print the playlists of a channel:
+
+```sh
 yp -C UCJi9ZAuo99MqMuJUXiJjpsA
-
-yp -p PLrG78JjvL7hWqX2FW54Ck8UP45fbWQXcu
 ```
 
-```
-yp -P PLrG78JjvL7hWqX2FW54Ck8UP45fbWQXcu
+![](assets/output-channel.png)
+
+Print the videos of a playlist:
+
+```sh
+yp -P PL5F7A2QkIJkoZnmsv4-vvd7KQst6YtJQL
 ```
 
-![](assets/example.png)
+![](assets/output-playlist.png)
 
+### Save as Markdown or JSON
+
+```sh
+yp -p PLrG78JjvL7hWqX2FW54Ck8UP45fbWQXcu   # playlist-<id>.md
+yp -c UCJi9ZAuo99MqMuJUXiJjpsA             # channel-<id>.md, every playlist of the channel
+yp -j PLy_eQQ6VGZFwHULlf-jY3HycTqY25kHty   # <id>.json
 ```
-yp -j PLrG78JjvL7hWqX2FW54Ck8UP45fbWQXcu
-```
+
+The JSON file:
 
 ![](assets/example2.png)
 
-```
-yp -d PL16WqdAj66SCOdL6XIFbke-XQg2GW_Avg
+### Download videos
+
+Files are saved as `<title> [<id>].mp4`. A playlist goes into a folder named after it.
+
+Download one video:
+
+```sh
+yp -D ZEH30xL2vg4
 ```
 
-![](assets/example3.png)
+![](assets/download-video.png)
 
-```
-yp -D PL16WqdAj66SCOdL6XIFbke-XQg2GW_Avg
+Download a playlist. While downloading, each video shows a progress bar with its speed:
+
+```sh
+yp -d PL5F7A2QkIJkoZnmsv4-vvd7KQst6YtJQL
 ```
 
-If downloads start failing, YouTube has probably changed something. Update yt-dlp and try again:
+![](assets/download-playlist.png)
 
-```
+When it is done, `yp` prints a summary. Videos that are already in the folder are skipped (`↷ already downloaded`).
+
+![](assets/download-playlist-done.png)
+
+If downloads start failing, YouTube has probably changed something. Update yt-dlp and try again (use `sudo yp --update` if you installed `yp` with `sudo`):
+
+```sh
 yp --update
 ```
 
-If `yp` was installed globally with `sudo`, run `sudo yp --update`.
+### Interactive mode
 
-### Usage via reactive mode
+`ypr` asks for your API key, what to do and the playlist or channel ID:
+
+```sh
+ypr
+```
 
 ![](assets/reactive.png)
 
-`ypr`
-
-### Development
+## Development
 
 ```sh
 npm test          # offline tests (downloads use a stub yt-dlp)
@@ -115,18 +148,22 @@ npm run lint      # ESLint and Prettier
 node cli.js -p PLy_eQQ6VGZFwHULlf-jY3HycTqY25kHty
 ```
 
-### Release
+## Release
 
 Create a GitHub release. The `Publish` workflow then runs the tests and publishes the package to npm with [trusted publishing](https://docs.npmjs.com/trusted-publishers).
 
-### Changelog
+## Changelog
 
-#### Unreleased
+### Unreleased
 
 - Downloads show `yp`'s own progress display instead of yt-dlp's log: one bar per video (video and audio together) with size, speed and time left, `1/5` numbers for playlists, `↷ already downloaded` for files that exist, and a summary at the end.
+- `-p`, `-c` and `-j` say what they wrote: the playlist or channel title, how many videos (and playlists) and the full path of the file.
+- Fixed: `yp` without options crashed instead of printing the help.
+- Fixed: `yp --version` printed `0.0.1` instead of the package version.
+- Clearer `yp --help` text.
 - yt-dlp uses the Node.js that runs `yp` to solve YouTube's JavaScript challenges, so it no longer warns about a missing JavaScript runtime.
 
-#### 2.0.0
+### 2.0.0
 
 - **Breaking:** needs Node.js 22 or later. Downloads need Python 3.11 or later on macOS and Linux.
 - **Breaking:** downloads use [yt-dlp](https://github.com/yt-dlp/yt-dlp) instead of youtube-dl, which no longer works with YouTube. Files are named `<title> [<id>].<ext>`; playlist downloads go into a folder named after the playlist.
@@ -137,9 +174,9 @@ Create a GitHub release. The `Publish` workflow then runs the tests and publishe
 - Clearer error messages, for example `Channel not found: <id>`.
 - Markdown output is built in; the CLI no longer depends on youtube-playlist-markdown.
 
-## Relevant Projects
+## Related projects
 
-- [youtube-playlist-summary](https://github.com/alincode/youtube-playlist-summary)
+- [youtube-playlist-summary](https://github.com/alincode/youtube-playlist-summary): the YouTube API client `yp` uses
 
 ## License
 
