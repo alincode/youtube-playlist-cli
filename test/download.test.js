@@ -6,6 +6,7 @@ const os = require('node:os')
 const path = require('node:path')
 
 const CLI = path.join(__dirname, '..', 'cli.js')
+const FFMPEG = require('ffmpeg-static')
 const isWindows = process.platform === 'win32'
 
 let stubDir
@@ -53,6 +54,8 @@ test(
     assert.deepEqual(ytArgs, [
       '--output',
       path.join(downloadDir, '%(title)s [%(id)s].%(ext)s'),
+      '--ffmpeg-location',
+      FFMPEG,
       '--',
       'https://www.youtube.com/watch?v=abc123',
     ])
@@ -72,6 +75,8 @@ test(
         downloadDir,
         '%(playlist_title)s/%(playlist_index)03d - %(title)s [%(id)s].%(ext)s'
       ),
+      '--ffmpeg-location',
+      FFMPEG,
       '--',
       'https://www.youtube.com/playlist?list=PLxyz',
     ])
@@ -143,3 +148,11 @@ test(
     assert.match(stdout.trim(), /^\d{4}\.\d{2}\.\d{2}/)
   }
 )
+
+test('npm install puts a working ffmpeg binary in place', () => {
+  const { status, stdout } = spawnSync(FFMPEG, ['-version'], {
+    encoding: 'utf8',
+  })
+  assert.equal(status, 0)
+  assert.match(stdout, /^ffmpeg version/)
+})
