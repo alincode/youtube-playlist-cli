@@ -8,18 +8,31 @@ const markdown = require('./lib/markdown')
 
 program
   .name('yp')
-  .description(
-    'This is Youtube playlist CLI created by ' + chalk.yellow('alincode')
-  )
+  .description('YouTube playlist CLI by ' + chalk.yellow('alincode'))
   .version(require('./package.json').version)
-  .option('-c, --channel <channel_id>', 'generate all playlists')
-  .option('-C, --output-channel <channel_id>', 'output the a channel')
-  .option('-p, --playlist <playlist_id>', 'generate a playlist')
-  .option('-P, --output-playlist <playlist_id>', 'output the a playlist')
-  .option('-j, --json <playlist_id>', 'generate json a playlist')
-  .option('-d, --download-playlist <playlist_id>', 'download playlist')
-  .option('-D, --download-video <video_id>', 'download video')
-  .option('-u, --update', 'update yt-dlp, which is used for downloading')
+  .option(
+    '-c, --channel <channel_id>',
+    'write every playlist of a channel to channel-<id>.md'
+  )
+  .option(
+    '-C, --output-channel <channel_id>',
+    'print every playlist of a channel'
+  )
+  .option(
+    '-p, --playlist <playlist_id>',
+    'write a playlist to playlist-<id>.md'
+  )
+  .option(
+    '-P, --output-playlist <playlist_id>',
+    'print the videos of a playlist'
+  )
+  .option('-j, --json <playlist_id>', 'write a playlist to <id>.json')
+  .option(
+    '-d, --download-playlist <playlist_id>',
+    'download every video of a playlist'
+  )
+  .option('-D, --download-video <video_id>', 'download a video')
+  .option('-u, --update', 'update yt-dlp, which yp uses to download')
 
 program.parse(process.argv)
 const options = program.opts()
