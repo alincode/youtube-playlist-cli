@@ -49,5 +49,5 @@ if (options.update) {
 } else if (options.playlist) {
   markdown.generatorPlaylist(options.playlist)
 } else {
-  options.help()
+  program.help()
 }
