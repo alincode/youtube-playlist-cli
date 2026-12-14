@@ -9,7 +9,7 @@ const markdown = require('./lib/markdown')
 program
   .name('yp')
   .description('YouTube playlist CLI by ' + chalk.yellow('alincode'))
-  .version('0.0.1')
+  .version(require('./package.json').version)
   .option(
     '-c, --channel <channel_id>',
     'write every playlist of a channel to channel-<id>.md'

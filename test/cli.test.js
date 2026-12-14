@@ -38,10 +38,10 @@ test('yp without options prints the help', () => {
   assert.match(stdout, /--download-video/)
 })
 
-test('yp --version prints a version', () => {
+test('yp --version prints the version from package.json', () => {
   const { status, stdout } = runCli(['--version'])
   assert.equal(status, 0)
-  assert.match(stdout.trim(), /^\d+\.\d+\.\d+$/)
+  assert.equal(stdout.trim(), require('../package.json').version)
 })
 
 test('ypr starts and asks the first question', async () => {
