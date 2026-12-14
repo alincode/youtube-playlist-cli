@@ -126,7 +126,7 @@ Create a GitHub release. The `Publish` workflow then runs the tests and publishe
 - **Breaking:** needs Node.js 22 or later. Downloads need Python 3.11 or later on macOS and Linux.
 - **Breaking:** downloads use [yt-dlp](https://github.com/yt-dlp/yt-dlp) instead of youtube-dl, which no longer works with YouTube. Files are named `<title> [<id>].<ext>`; playlist downloads go into a folder named after the playlist.
 - New: `yp --update` updates yt-dlp.
-- ffmpeg is bundled (via ffmpeg-static), so high-quality downloads come out as one file with sound.
+- ffmpeg is bundled (via ffmpeg-static), so downloads come out as one `.mp4` file (H.264 video, AAC audio) with sound that QuickTime and most players can open.
 - `-c` and `-C` now include every playlist of a channel, not only the first 50.
 - `-p` and `-c` report "done" only after the file is written, and failed commands exit with code 1.
 - Clearer error messages, for example `Channel not found: <id>`.
