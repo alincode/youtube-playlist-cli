@@ -11,7 +11,7 @@ program
   .description(
     'This is Youtube playlist CLI created by ' + chalk.yellow('alincode')
   )
-  .version('0.0.1')
+  .version(require('./package.json').version)
   .option('-c, --channel <channel_id>', 'generate all playlists')
   .option('-C, --output-channel <channel_id>', 'output the a channel')
   .option('-p, --playlist <playlist_id>', 'generate a playlist')
