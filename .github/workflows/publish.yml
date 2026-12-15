@@ -11,6 +11,7 @@ permissions:
 jobs:
   publish:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v7
       - name: Check that the release tag matches package.json
@@ -30,5 +31,6 @@ jobs:
         env:
           # youtube-dl-exec looks up the latest yt-dlp release on the GitHub API
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - run: npm run lint
       - run: npm test
       - run: npm publish --tag ${{ github.event.release.prerelease && 'next' || 'latest' }}
