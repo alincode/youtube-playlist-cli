@@ -38,6 +38,12 @@ test('yp without options prints the help', () => {
   assert.match(stdout, /--download-video/)
 })
 
+test('yp rejects an argument that is not an option', () => {
+  const { status, stderr } = runCli(['PLy_eQQ6VGZFwHULlf-jY3HycTqY25kHty'])
+  assert.equal(status, 1)
+  assert.match(stderr, /too many arguments/)
+})
+
 test('yp --version prints the version from package.json', () => {
   const { status, stdout } = runCli(['--version'])
   assert.equal(status, 0)

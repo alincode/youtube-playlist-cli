@@ -156,6 +156,10 @@ A release marked as a pre-release is published under the `next` dist-tag, so `np
 
 ## Changelog
 
+### Unreleased
+
+- `yp` with an argument that is not an option (for example `yp PLy_eQQ6VGZFwHULlf-jY3HycTqY25kHty` without `-p`) now prints `error: too many arguments` and exits with code 1. Before, it printed the help and exited with code 0.
+
 ### 2.1.0
 
 - Downloads show `yp`'s own progress display instead of yt-dlp's log: one bar per video (video and audio together) with size, speed and time left, `1/5` numbers for playlists, `↷ already downloaded` for files that exist, and a summary at the end.
