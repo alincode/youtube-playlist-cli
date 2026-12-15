@@ -1,0 +1,25 @@
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      github-actions:
+        patterns: ['*']
+
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      npm-minor-and-patch:
+        update-types: [minor, patch]
+    ignore:
+      # Their next major versions are ESM-only; moving to them needs code changes.
+      - dependency-name: chalk
+        update-types: ['version-update:semver-major']
+      - dependency-name: commander
+        update-types: ['version-update:semver-major']
+      - dependency-name: inquirer
+        update-types: ['version-update:semver-major']
