@@ -16,10 +16,10 @@ updates:
       npm-minor-and-patch:
         update-types: [minor, patch]
     ignore:
-      # Their next major versions are ESM-only; moving to them needs code changes.
+      # These majors are ESM-only; moving to them needs code changes.
       - dependency-name: chalk
-        update-types: ['version-update:semver-major']
+        versions: ['>=5']
       - dependency-name: commander
-        update-types: ['version-update:semver-major']
+        versions: ['>=15']
       - dependency-name: inquirer
-        update-types: ['version-update:semver-major']
+        versions: ['>=9']
