@@ -43,7 +43,7 @@ test('yp -j reports what it wrote only after the file is written', async (t) => 
   useFakePlaylist(t)
   await jsonFormat.playlistItem(CONFIG, PLAYLIST_ID)
   const file = path.join(cwd, `${PLAYLIST_ID}.json`)
-  assert.deepEqual(JSON.parse(fs.readFileSync(file, 'utf8')), PLAYLIST)
+  assert.equal(fs.readFileSync(file, 'utf8'), JSON.stringify(PLAYLIST) + '\n')
   assert.deepEqual(output, ['✔ Decipher Dubai 2022  3 videos', `  → ${file}`])
   assert.equal(process.exitCode, undefined)
 })
