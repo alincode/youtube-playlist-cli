@@ -44,6 +44,13 @@ test('yp rejects an argument that is not an option', () => {
   assert.match(stderr, /too many arguments/)
 })
 
+test('yp rejects more than one option', () => {
+  const { status, stdout, stderr } = runCli(['-p', 'PL1', '-j', 'PL2'])
+  assert.equal(status, 1)
+  assert.equal(stdout, '')
+  assert.equal(stderr, 'error: use only one option at a time\n')
+})
+
 test('yp --version prints the version from package.json', () => {
   const { status, stdout } = runCli(['--version'])
   assert.equal(status, 0)

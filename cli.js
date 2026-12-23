@@ -37,6 +37,10 @@ program
 program.parse(process.argv)
 const options = program.opts()
 
+if (Object.keys(options).length > 1) {
+  program.error('error: use only one option at a time')
+}
+
 let config = {
   GOOGLE_API_KEY: process.env.GOOGLE_API_KEY,
 }
