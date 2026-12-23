@@ -1,8 +1,7 @@
 {
   "name": "youtube-playlist-cli",
   "version": "2.1.0",
-  "description": "Youtube Playlist CLI",
-  "main": "cli.js",
+  "description": "List YouTube playlists, save them as Markdown or JSON, and download videos with yt-dlp",
   "scripts": {
     "test": "node --test --test-reporter=spec \"test/*.test.js\"",
     "test:e2e": "node --test --test-reporter=spec --test-concurrency=1 \"test/e2e/*.test.js\"",
@@ -19,9 +18,10 @@
     "youtube",
     "playlist",
     "markdown",
-    "cli",
-    "commander",
-    "inquirer"
+    "json",
+    "download",
+    "yt-dlp",
+    "cli"
   ],
   "author": {
     "name": "alincode",
