@@ -30,7 +30,7 @@ beforeEach((t) => {
   process.chdir(cwd)
   output = []
   t.mock.method(console, 'log', (...args) => output.push(args.join(' ')))
-  t.mock.method(console, 'trace', () => {})
+  t.mock.method(console, 'error', (...args) => output.push(args.join(' ')))
 })
 
 afterEach(() => {
@@ -52,7 +52,7 @@ test('yp -j reports an API error and sets a non-zero exit code', async (t) => {
   useFakePlaylist(t, new Error('Request failed with status code 404'))
   await jsonFormat.playlistItem(CONFIG, PLAYLIST_ID)
   assert.equal(process.exitCode, 1)
-  assert.match(output.join('\n'), /status code 404/)
+  assert.match(output.join('\n'), /Playlist not found/)
   assert.deepEqual(fs.readdirSync(cwd), [])
 })
 
