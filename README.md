@@ -168,6 +168,7 @@ A release marked as a pre-release is published under the `next` dist-tag, so `np
 - `yp` with an argument that is not an option (for example `yp PLy_eQQ6VGZFwHULlf-jY3HycTqY25kHty` without `-p`) now prints `error: too many arguments` and exits with code 1. Before, it printed the help and exited with code 0.
 - `yp` accepts several options at once and runs them in the order given, for example `yp -p <id> -j <id>` or `yp -D <id> -D <id>`. If one fails, the others still run and `yp` exits with code 1. Before, it ran one of them and ignored the rest.
 - Fixed: `ypr` ignored the API key you typed when generating Markdown, or when `GOOGLE_API_KEY` was already set to another key.
+- Fixed: a `[`, `]` or `\` in a title could break its link in the Markdown files.
 
 ### 2.1.0
 
