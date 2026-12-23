@@ -158,6 +158,7 @@ A release marked as a pre-release is published under the `next` dist-tag, so `np
 
 ### Unreleased
 
+- Errors say what went wrong (for example `GOOGLE_API_KEY is not set.` or `Playlist not found.`) instead of always blaming the ID, go to stderr, and no longer print a stack trace. `-P` and `-C` no longer crash on errors.
 - `yp` with an argument that is not an option (for example `yp PLy_eQQ6VGZFwHULlf-jY3HycTqY25kHty` without `-p`) now prints `error: too many arguments` and exits with code 1. Before, it printed the help and exited with code 0.
 
 ### 2.1.0
