@@ -34,33 +34,34 @@ program
   .option('-D, --download-video <video_id>', 'download a video')
   .option('-u, --update', 'update yt-dlp, which yp uses to download')
 
-program.parse(process.argv)
-const options = program.opts()
-
-let config = {
+const config = {
   GOOGLE_API_KEY: process.env.GOOGLE_API_KEY,
 }
 
-// console.log('options:\n', options)
-console.log('\n')
-
-if (options.update) {
-  download.update()
-} else if (options.json) {
-  jsonFormat.playlistItem(config, options.json)
-} else if (options.downloadPlaylist) {
-  download.playlist(options.downloadPlaylist)
-} else if (options.downloadVideo) {
-  download.video(options.downloadVideo)
-} else if (options.outputChannel) {
-  display.playlist(config, options.outputChannel)
-} else if (options.outputPlaylist) {
-  display.playlistItem(config, options.outputPlaylist)
-} else if (options.channel) {
-  config.CHANNEL_ID = options.channel
-  markdown.generatorAll(options.channel)
-} else if (options.playlist) {
-  markdown.generatorPlaylist(options.playlist)
-} else {
-  program.help()
+const commands = {
+  channel: (id) => markdown.generatorAll(id),
+  'output-channel': (id) => display.playlist(config, id),
+  playlist: (id) => markdown.generatorPlaylist(id),
+  'output-playlist': (id) => display.playlistItem(config, id),
+  json: (id) => jsonFormat.playlistItem(config, id),
+  'download-playlist': (id) => download.playlist(id),
+  'download-video': (id) => download.video(id),
+  update: () => download.update(),
 }
+
+const requested = []
+for (const [option, run] of Object.entries(commands)) {
+  program.on(`option:${option}`, (value) => requested.push(() => run(value)))
+}
+
+async function main() {
+  program.parse(process.argv)
+  console.log('\n')
+  if (requested.length === 0) program.help()
+  for (const [index, run] of requested.entries()) {
+    if (index > 0) console.log()
+    await run()
+  }
+}
+
+main()

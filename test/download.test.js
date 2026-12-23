@@ -129,6 +129,36 @@ test(
 )
 
 test(
+  'yp runs every option in the order given, repeated ones too',
+  { skip: isWindows },
+  () => {
+    const { status, ytArgs } = runCli(['-D', 'one', '-d', 'PL2', '-D', 'three'])
+    assert.equal(status, 0)
+    assert.deepEqual(
+      ytArgs.filter((arg) => arg.startsWith('https://')),
+      [
+        'https://www.youtube.com/watch?v=one',
+        'https://www.youtube.com/playlist?list=PL2',
+        'https://www.youtube.com/watch?v=three',
+      ]
+    )
+  }
+)
+
+test(
+  'yp keeps going after an option fails, then exits with 1',
+  { skip: isWindows },
+  () => {
+    const { status, stderr, ytArgs } = runCli(['-P', 'PL1', '-D', 'two'], {
+      GOOGLE_API_KEY: '',
+    })
+    assert.equal(status, 1)
+    assert.match(stderr, /GOOGLE_API_KEY is not set/)
+    assert.equal(ytArgs.at(-1), 'https://www.youtube.com/watch?v=two')
+  }
+)
+
+test(
   'exits with a non-zero code when yt-dlp fails',
   { skip: isWindows },
   () => {
