@@ -76,6 +76,7 @@ function displayWelcomeMessage() {
 async function main() {
   displayWelcomeMessage()
   const { GOOGLE_API_KEY } = await inquirer.prompt(ASK_API_KEY)
+  process.env.GOOGLE_API_KEY = GOOGLE_API_KEY
   const config = { GOOGLE_API_KEY }
   const { typeText } = await inquirer.prompt(ASK_TYPE)
   const type = getType(typeText)
