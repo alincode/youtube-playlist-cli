@@ -52,7 +52,7 @@ beforeEach((t) => {
   process.chdir(cwd)
   output = []
   t.mock.method(console, 'log', (...args) => output.push(args.join(' ')))
-  t.mock.method(console, 'trace', () => {})
+  t.mock.method(console, 'error', (...args) => output.push(args.join(' ')))
 })
 
 afterEach(() => {

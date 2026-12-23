@@ -132,8 +132,10 @@ test(
   'exits with a non-zero code when yt-dlp fails',
   { skip: isWindows },
   () => {
-    const { status } = runCli(['-D', 'abc123'], { STUB_FAIL: '1' })
+    const { status, stderr } = runCli(['-D', 'abc123'], { STUB_FAIL: '1' })
     assert.equal(status, 1)
+    assert.match(stderr, /yt-dlp exited with code 2/)
+    assert.doesNotMatch(stderr, /ChildProcessError/)
   }
 )
 
