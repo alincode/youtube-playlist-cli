@@ -76,3 +76,43 @@ test('generatorAll writes channel-<id>.md with every playlist', async () => {
   assert.match(md, /#### \[First\]/)
   assert.match(md, /#### \[Second \| list\]/)
 })
+
+test('titles with brackets or backslashes keep their links working', async () => {
+  const markdown = generator()
+  markdown.ps = {
+    getPlaylistItems: async () => ({
+      playlistTitle: 'Talks [2022',
+      playlistUrl: 'https://playlist.example',
+      channelTitle: 'My] Channel',
+      channelUrl: 'https://channel.example',
+      items: [
+        {
+          title: 'Part 1] C:\\',
+          videoUrl: 'https://video.example',
+          publishedAt: '2021-01-02T00:00:00Z',
+        },
+      ],
+    }),
+  }
+  await markdown.generatorPlaylist('PL1')
+  const md = fs.readFileSync(path.join(cwd, 'playlist-PL1.md'), 'utf8')
+  assert.ok(md.includes('[Talks \\[2022](https://playlist.example)'))
+  assert.ok(md.includes('[My\\] Channel](https://channel.example)'))
+  assert.ok(md.includes('[Part 1\\] C:\\\\](https://video.example)'))
+})
+
+test('an empty playlist, which has no channel title, is still written', async () => {
+  const markdown = generator()
+  markdown.ps = {
+    getPlaylistItems: async () => ({
+      playlistTitle: 'Empty',
+      playlistUrl: 'https://playlist.example',
+      channelTitle: null,
+      channelUrl: 'https://channel.example',
+      items: [],
+    }),
+  }
+  await markdown.generatorPlaylist('PL1')
+  const md = fs.readFileSync(path.join(cwd, 'playlist-PL1.md'), 'utf8')
+  assert.match(md, /\* video count: 0/)
+})
