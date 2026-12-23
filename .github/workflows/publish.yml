@@ -27,7 +27,7 @@ jobs:
         with:
           node-version: 24
           registry-url: https://registry.npmjs.org
-      - run: npm install --no-audit --no-fund
+      - run: npm ci --no-audit --no-fund
         env:
           # youtube-dl-exec looks up the latest yt-dlp release on the GitHub API
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
