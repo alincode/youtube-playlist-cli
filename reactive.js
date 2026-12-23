@@ -38,12 +38,12 @@ const showPlaylist = {
   run: (config, id) => display.playlistItem(config, id),
 }
 
-const generatePlaylist = {
+const savePlaylist = {
   question: ASK_PLAYLIST_ID,
   run: (config, id) => markdown.generatorPlaylist(id),
 }
 
-const generateAllPlaylists = {
+const saveAllPlaylists = {
   question: ASK_CHANNEL_ID,
   run: (config, id) => markdown.generatorAll(id),
 }
@@ -54,8 +54,11 @@ const ASK_ACTION = {
   message: 'What things you like to do?',
   choices: [
     { name: 'only show the information', value: showPlaylist },
-    { name: 'generate a playlist', value: generatePlaylist },
-    { name: 'generate all playlist', value: generateAllPlaylists },
+    { name: 'save a playlist as Markdown', value: savePlaylist },
+    {
+      name: 'save all playlists of a channel as Markdown',
+      value: saveAllPlaylists,
+    },
   ],
 }
 
