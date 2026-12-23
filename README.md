@@ -143,7 +143,11 @@ yp --update
 ypr
 ```
 
-![](assets/reactive.png)
+<img src="assets/reactive.png" width="464" alt="The ypr menu">
+
+After you enter the ID, it shows the result:
+
+<img src="assets/reactive-done.png" width="501" alt="ypr saved a playlist as Markdown">
 
 ## Development
 
