@@ -41,7 +41,7 @@ Files go to the current folder. To download somewhere else, set `DOWNLOAD_FOLDER
 
 ## API key
 
-Downloads work without a key. Everything else needs a YouTube Data API key ([how to get one](https://developers.google.com/youtube/v3/getting-started)):
+Downloads work without a key. Listing and saving need a YouTube Data API key ([how to get one](https://developers.google.com/youtube/v3/getting-started)):
 
 ```sh
 export GOOGLE_API_KEY="YOUR_GOOGLE_API_KEY"
