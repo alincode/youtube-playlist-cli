@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 2.2.0
 
 - `ypr` has a new look and can now do everything `yp` can: its menu adds listing a channel's playlists, saving as JSON, downloading a video or a playlist, and updating yt-dlp. It asks for the API key only when needed, and no longer shows it on screen.
 - Errors say what went wrong (for example `GOOGLE_API_KEY is not set.` or `Playlist not found.`) instead of always blaming the ID, go to stderr, and no longer print a stack trace. `-P` and `-C` no longer crash on errors.
