@@ -1,8 +1,10 @@
 # YouTube Playlist CLI
 
-![GitHub package version](https://img.shields.io/github/package-json/v/alincode/youtube-playlist-cli.svg)
-![node version](https://img.shields.io/node/v/youtube-playlist-cli.svg)
-![npm downloads](https://img.shields.io/npm/dt/youtube-playlist-cli.svg)
+[![CI](https://github.com/alincode/youtube-playlist-cli/actions/workflows/ci.yml/badge.svg?branch=master)](https://github.com/alincode/youtube-playlist-cli/actions/workflows/ci.yml)
+[![npm version](https://img.shields.io/npm/v/youtube-playlist-cli.svg)](https://www.npmjs.com/package/youtube-playlist-cli)
+[![node version](https://img.shields.io/node/v/youtube-playlist-cli.svg)](https://nodejs.org)
+[![npm downloads](https://img.shields.io/npm/dt/youtube-playlist-cli.svg)](https://www.npmjs.com/package/youtube-playlist-cli)
+[![license](https://img.shields.io/npm/l/youtube-playlist-cli.svg)](LICENSE)
 
 A command-line tool for YouTube playlists: list them, save them as Markdown or JSON, and download their videos.
 
