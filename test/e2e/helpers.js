@@ -5,7 +5,7 @@ const path = require('node:path')
 
 const CLI = path.join(__dirname, '..', '..', 'cli.js')
 
-// Public IDs used in the README examples.
+// Public IDs used in the README and docs examples.
 exports.PLAYLIST_ID = 'PLrG78JjvL7hWqX2FW54Ck8UP45fbWQXcu'
 exports.CHANNEL_ID = 'UCJi9ZAuo99MqMuJUXiJjpsA'
 
