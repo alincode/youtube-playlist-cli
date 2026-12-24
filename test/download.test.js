@@ -129,6 +129,20 @@ test(
 )
 
 test(
+  '-o overrides DOWNLOAD_FOLDER, and ~ means the home folder',
+  { skip: isWindows },
+  () => {
+    const folder = runCli(['-D', 'abc123', '-o', '/tmp/videos']).ytArgs[1]
+    assert.equal(folder, path.join('/tmp/videos', '%(title)s [%(id)s].%(ext)s'))
+    const home = runCli(['-D', 'abc123', '-o', '~/videos']).ytArgs[1]
+    assert.equal(
+      home,
+      path.join(os.homedir(), 'videos', '%(title)s [%(id)s].%(ext)s')
+    )
+  }
+)
+
+test(
   'yp runs every option in the order given, repeated ones too',
   { skip: isWindows },
   () => {

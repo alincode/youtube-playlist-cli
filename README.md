@@ -61,9 +61,10 @@ yp -D ZEH30xL2vg4
 | `-p <playlist_id>` | Save a playlist as Markdown                 |
 | `-c <channel_id>`  | Save all playlists of a channel as Markdown |
 | `-j <playlist_id>` | Save a playlist as JSON                     |
+| `-o <folder>`      | Folder for `-d` and `-D`                    |
 | `-u`               | Update yt-dlp, when downloads stop working  |
 
-Files go to the current folder. To download somewhere else, set `DOWNLOAD_FOLDER`.
+Files go to the current folder. To download somewhere else, add `-o <folder>`, or set `DOWNLOAD_FOLDER` once.
 
 ## API key
 

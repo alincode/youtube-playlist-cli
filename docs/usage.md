@@ -89,7 +89,7 @@ It asks for your API key only when the choice needs one, and hides it while you 
 | Variable          | Needed for                   | Default                                |
 | ----------------- | ---------------------------- | -------------------------------------- |
 | `GOOGLE_API_KEY`  | `-c`, `-C`, `-p`, `-P`, `-j` | none                                   |
-| `DOWNLOAD_FOLDER` | `-d`, `-D`                   | the current folder                     |
+| `DOWNLOAD_FOLDER` | `-d`, `-D`                   | the current folder (`-o` wins)         |
 | `YOUTUBE_DL_DIR`  | `-d`, `-D`, `-u`             | the yt-dlp installed with this package |
 
 macOS and Linux (add the lines to `~/.zshrc` or `~/.bashrc` to keep them):
