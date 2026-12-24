@@ -50,18 +50,18 @@ test('yp --version prints the version from package.json', () => {
   assert.equal(stdout.trim(), require('../package.json').version)
 })
 
-test('ypr starts and asks the first question', async () => {
+test('ypr starts and shows its menu', async () => {
   const child = spawn(process.execPath, [YPR], { stdio: 'pipe' })
   let stdout = ''
   child.stdout.on('data', (d) => (stdout += d))
   try {
     await new Promise((resolve, reject) => {
       const timer = setTimeout(
-        () => reject(new Error(`ypr did not ask for the API key:\n${stdout}`)),
+        () => reject(new Error(`ypr did not show its menu:\n${stdout}`)),
         10000
       )
       child.stdout.on('data', () => {
-        if (stdout.includes("What's your Google API key?")) {
+        if (stdout.includes('What would you like to do?')) {
           clearTimeout(timer)
           resolve()
         }

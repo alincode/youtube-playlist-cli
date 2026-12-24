@@ -10,8 +10,9 @@ const TYPED_KEY = 'typed-key-typed-key-typed-key'
 const ENTER = '\r'
 const DOWN = '\u001b[B'
 
-// Answer the questions of `ypr` in order, and return the API keys it sent.
-async function keysSentBy(answers, envKey) {
+// Answer the questions of `ypr` in order, and return what it printed.
+// `fetch` and yt-dlp are replaced by stand-ins that print what they were given.
+async function runYpr(answers, env) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'ypr-'))
   const fakeFetch = path.join(dir, 'fake-fetch.js')
   fs.writeFileSync(
@@ -21,9 +22,14 @@ async function keysSentBy(answers, envKey) {
       return new Response('{}', { status: 404 })
     }`
   )
+  fs.writeFileSync(
+    path.join(dir, 'yt-dlp'),
+    '#!/bin/sh\nfor a in "$@"; do echo "ARG:$a"; done\n',
+    { mode: 0o755 }
+  )
   const child = spawn(process.execPath, ['-r', fakeFetch, YPR], {
     cwd: dir,
-    env: { ...process.env, GOOGLE_API_KEY: envKey },
+    env: { ...process.env, YOUTUBE_DL_DIR: dir, ...env },
   })
   const remaining = [...answers]
   let stdout = ''
@@ -40,7 +46,7 @@ async function keysSentBy(answers, envKey) {
   clearTimeout(timer)
   fs.rmSync(dir, { recursive: true, force: true })
   assert.deepEqual(remaining, [], `ypr stopped early:\n${stdout}${stderr}`)
-  return [...stderr.matchAll(/KEY:(.*)/g)].map((match) => match[1])
+  return { stdout, stderr }
 }
 
 for (const [situation, envKey] of [
@@ -48,14 +54,37 @@ for (const [situation, envKey] of [
   ['GOOGLE_API_KEY has another key', 'environment-key-environment-key'],
 ]) {
   test(`ypr uses the typed API key when ${situation}`, async () => {
-    const keys = await keysSentBy(
+    const { stdout, stderr } = await runYpr(
       [
-        { question: 'Google API key?', keys: TYPED_KEY + ENTER },
-        { question: 'What things you like to do?', keys: DOWN + ENTER },
-        { question: 'playlist ID?', keys: 'PL5F7A2QkIJkoZnmsv4' + ENTER },
+        { question: 'What would you like to do?', keys: DOWN + DOWN + ENTER },
+        { question: 'Google API key', keys: TYPED_KEY + ENTER },
+        { question: 'Playlist ID', keys: 'PL5F7A2QkIJkoZnmsv4' + ENTER },
       ],
-      envKey
+      { GOOGLE_API_KEY: envKey }
     )
-    assert.deepEqual(keys, [TYPED_KEY])
+    assert.deepEqual(stderr.match(/KEY:.*/g), [`KEY:${TYPED_KEY}`])
+    assert.ok(!stdout.includes(TYPED_KEY), 'the key is masked on screen')
   })
 }
+
+test(
+  'ypr downloads a video without asking for an API key',
+  { skip: process.platform === 'win32' },
+  async () => {
+    const { stdout } = await runYpr(
+      [
+        {
+          question: 'What would you like to do?',
+          keys: DOWN.repeat(5) + ENTER,
+        },
+        { question: 'Video ID', keys: 'ZEH30xL2vg4' + ENTER },
+      ],
+      { GOOGLE_API_KEY: '' }
+    )
+    assert.doesNotMatch(stdout, /Google API key/)
+    assert.match(
+      stdout,
+      /ARG:https:\/\/www\.youtube\.com\/watch\?v=ZEH30xL2vg4/
+    )
+  }
+)

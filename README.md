@@ -137,13 +137,17 @@ yp --update
 
 ### Interactive mode
 
-`ypr` asks for your API key, what to do and the playlist or channel ID:
+`ypr` can do everything `yp` can. Choose what to do, then answer its questions:
 
 ```sh
 ypr
 ```
 
-![](assets/reactive.png)
+<img src="assets/reactive.png" width="437" alt="The ypr menu">
+
+It asks for your API key only when the choice needs one, and hides it while you type. If `GOOGLE_API_KEY` is set, press Enter to use that key.
+
+<img src="assets/reactive-done.png" width="495" alt="ypr saved a playlist as Markdown">
 
 ## Development
 
@@ -164,7 +168,7 @@ A release marked as a pre-release is published under the `next` dist-tag, so `np
 
 ### Unreleased
 
-- The `ypr` menu says `save a playlist as Markdown` and `save all playlists of a channel as Markdown` instead of `generate a playlist` and `generate all playlist`.
+- `ypr` has a new look and can now do everything `yp` can: its menu adds listing a channel's playlists, saving as JSON, downloading a video or a playlist, and updating yt-dlp. It asks for the API key only when needed, and no longer shows it on screen.
 - Errors say what went wrong (for example `GOOGLE_API_KEY is not set.` or `Playlist not found.`) instead of always blaming the ID, go to stderr, and no longer print a stack trace. `-P` and `-C` no longer crash on errors.
 - `yp` with an argument that is not an option (for example `yp PLy_eQQ6VGZFwHULlf-jY3HycTqY25kHty` without `-p`) now prints `error: too many arguments` and exits with code 1. Before, it printed the help and exited with code 0.
 - `yp` accepts several options at once and runs them in the order given, for example `yp -p <id> -j <id>` or `yp -D <id> -D <id>`. If one fails, the others still run and `yp` exits with code 1. Before, it ran one of them and ignored the rest.
