@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 2.3.0
 
 - `yp -o <folder>` chooses the folder for `-d` and `-D` for one run. It wins over `DOWNLOAD_FOLDER`, and a leading `~` means your home folder.
 - `ypr` asks "Save to" when you download a video or a playlist. Press Enter to use `DOWNLOAD_FOLDER` or the current folder.
