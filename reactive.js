@@ -33,6 +33,14 @@ const askId = (kind, minLength) => ({
     `Please enter a valid YouTube ${kind.toLowerCase()} ID.`,
 })
 
+const askFolder = {
+  type: 'input',
+  name: 'folder',
+  prefix,
+  message: 'Save to',
+  default: () => process.env.DOWNLOAD_FOLDER || process.cwd(),
+}
+
 const askPlaylistId = askId('Playlist', 18)
 const askChannelId = askId('Channel', 24)
 const askVideoId = askId('Video', 11)
@@ -71,14 +79,14 @@ const actions = [
   {
     label: 'Download a video',
     details: 'as MP4',
-    questions: [askVideoId],
-    run: ({ id }) => download.video(id),
+    questions: [askVideoId, askFolder],
+    run: ({ id, folder }) => download.video(id, folder),
   },
   {
     label: 'Download a playlist',
     details: 'every video as MP4',
-    questions: [askPlaylistId],
-    run: ({ id }) => download.playlist(id),
+    questions: [askPlaylistId, askFolder],
+    run: ({ id, folder }) => download.playlist(id, folder),
   },
   {
     label: 'Update yt-dlp',

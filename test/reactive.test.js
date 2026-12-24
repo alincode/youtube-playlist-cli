@@ -78,13 +78,35 @@ test(
           keys: DOWN.repeat(5) + ENTER,
         },
         { question: 'Video ID', keys: 'ZEH30xL2vg4' + ENTER },
+        { question: 'Save to', keys: ENTER },
       ],
-      { GOOGLE_API_KEY: '' }
+      { GOOGLE_API_KEY: '', DOWNLOAD_FOLDER: '/tmp/ypr-default' }
     )
     assert.doesNotMatch(stdout, /Google API key/)
     assert.match(
       stdout,
       /ARG:https:\/\/www\.youtube\.com\/watch\?v=ZEH30xL2vg4/
     )
+    assert.match(stdout, /ARG:\/tmp\/ypr-default\/%\(title\)s/)
+  }
+)
+
+test(
+  'ypr saves a download to the folder you type',
+  { skip: process.platform === 'win32' },
+  async () => {
+    const { stdout } = await runYpr(
+      [
+        {
+          question: 'What would you like to do?',
+          keys: DOWN.repeat(5) + ENTER,
+        },
+        { question: 'Video ID', keys: 'ZEH30xL2vg4' + ENTER },
+        { question: 'Save to', keys: '/tmp/ypr-typed' + ENTER },
+      ],
+      { GOOGLE_API_KEY: '', DOWNLOAD_FOLDER: '/tmp/ypr-default' }
+    )
+    assert.match(stdout, /ARG:\/tmp\/ypr-typed\/%\(title\)s/)
+    assert.doesNotMatch(stdout, /ypr-default\/%/)
   }
 )
