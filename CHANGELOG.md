@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- `yp -o <folder>` chooses the folder for `-d` and `-D` for one run. It wins over `DOWNLOAD_FOLDER`, and a leading `~` means your home folder.
+
 ## 2.2.0
 
 - `ypr` has a new look and can now do everything `yp` can: its menu adds listing a channel's playlists, saving as JSON, downloading a video or a playlist, and updating yt-dlp. It asks for the API key only when needed, and no longer shows it on screen.

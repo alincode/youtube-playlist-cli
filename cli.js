@@ -32,6 +32,10 @@ program
     'download every video of a playlist'
   )
   .option('-D, --download-video <video_id>', 'download a video')
+  .option(
+    '-o, --output-folder <folder>',
+    'folder for -d and -D (default: $DOWNLOAD_FOLDER or the current folder)'
+  )
   .option('-u, --update', 'update yt-dlp, which yp uses to download')
 
 const config = {
@@ -44,8 +48,9 @@ const commands = {
   playlist: (id) => markdown.generatorPlaylist(id),
   'output-playlist': (id) => display.playlistItem(config, id),
   json: (id) => jsonFormat.playlistItem(config, id),
-  'download-playlist': (id) => download.playlist(id),
-  'download-video': (id) => download.video(id),
+  'download-playlist': (id) =>
+    download.playlist(id, program.opts().outputFolder),
+  'download-video': (id) => download.video(id, program.opts().outputFolder),
   update: () => download.update(),
 }
 
