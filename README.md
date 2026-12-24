@@ -8,8 +8,6 @@
 
 List YouTube playlists, save them as Markdown or JSON, and download their videos, from your terminal.
 
-<img src="assets/reactive.png" width="437" alt="The ypr menu">
-
 ## Install
 
 ```sh
@@ -18,9 +16,37 @@ npm install -g youtube-playlist-cli
 
 Needs Node.js 22 or later. Downloads on macOS and Linux also need Python 3.11 or later.
 
-## Use
+## Usage
 
-Run `ypr` and choose from the menu. Or use `yp` with an option, for example to download a video:
+### Interactive mode
+
+Start it with:
+
+```sh
+ypr
+```
+
+1. **Choose what to do** with the ↑ and ↓ keys, then press Enter.
+
+   <img src="assets/reactive.png" width="437" alt="The ypr menu">
+
+2. **Answer the questions.** Type or paste each answer and press Enter. Listing and saving ask for your [API key](#api-key) and an ID. Downloading asks only for an ID, and updating asks nothing. If `GOOGLE_API_KEY` is set, press Enter to use it.
+
+3. **Get the result.** It is printed on screen, or `ypr` shows where the file was saved.
+
+   <img src="assets/reactive-done.png" width="495" alt="ypr saved a playlist as Markdown">
+
+The ID is part of the YouTube address:
+
+| ID       | Where to find it                              |
+| -------- | --------------------------------------------- |
+| Video    | `youtube.com/watch?v=`**`ZEH30xL2vg4`**       |
+| Playlist | `youtube.com/playlist?list=`**`PL5F7A2Q...`** |
+| Channel  | `youtube.com/channel/`**`UCJi9ZAu...`**       |
+
+### Command mode
+
+If you already know the ID, use `yp` with an option, for example to download a video:
 
 ```sh
 yp -D ZEH30xL2vg4
