@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.3.1
+
+- Fixed: an empty playlist was shown as created by `null`.
+- Fixed: `yp -d` now prints its summary even when some videos fail.
+
 ## 2.3.0
 
 - `yp -o <folder>` chooses the folder for `-d` and `-D` for one run. It wins over `DOWNLOAD_FOLDER`, and a leading `~` means your home folder.
