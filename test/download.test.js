@@ -312,3 +312,20 @@ test('npm install puts a working ffmpeg binary in place', () => {
   assert.equal(status, 0)
   assert.match(stdout, /^ffmpeg version/)
 })
+
+test(
+  'yp -d still prints the summary when one video fails',
+  { skip: isWindows },
+  () => {
+    const { status, stdout } = runCli(['-d', 'PL1'], {
+      STUB_FAIL: '1',
+      STUB_OUTPUT: [
+        yp('file', 'NA', 1, 2, 'Course', '/dl/Course/one.mp4', 'One'),
+        yp('progress', 18, MB, MB, MB),
+        yp('done'),
+      ].join('\n'),
+    })
+    assert.equal(status, 1)
+    assert.match(stdout, /✘ Finished with errors\. 1 downloaded/)
+  }
+)
