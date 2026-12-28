@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- `yp` and `ypr` accept a YouTube address wherever they ask for an ID, for example `yp -D https://youtu.be/ZEH30xL2vg4`. Channels need the `youtube.com/channel/UC...` form; `@name` addresses are not supported.
+
 ## 2.3.1
 
 - Fixed: an empty playlist was shown as created by `null`.

@@ -5,6 +5,8 @@ const display = require('./lib/display')
 const jsonFormat = require('./lib/jsonFormat')
 const download = require('./lib/download')
 const markdown = require('./lib/markdown')
+const msg = require('./lib/msg')
+const youtubeId = require('./lib/youtube-id')
 
 program
   .name('yp')
@@ -42,15 +44,27 @@ const config = {
   GOOGLE_API_KEY: process.env.GOOGLE_API_KEY,
 }
 
+const withId = (kind, run) => (value) => {
+  const id = youtubeId(kind, value)
+  if (id) return run(id)
+  msg.failureMessage(new Error(`No ${kind} ID found in ${value}`))
+  process.exitCode = 1
+}
+
 const commands = {
-  channel: (id) => markdown.generatorAll(id),
-  'output-channel': (id) => display.playlist(config, id),
-  playlist: (id) => markdown.generatorPlaylist(id),
-  'output-playlist': (id) => display.playlistItem(config, id),
-  json: (id) => jsonFormat.playlistItem(config, id),
-  'download-playlist': (id) =>
-    download.playlist(id, program.opts().outputFolder),
-  'download-video': (id) => download.video(id, program.opts().outputFolder),
+  channel: withId('channel', (id) => markdown.generatorAll(id)),
+  'output-channel': withId('channel', (id) => display.playlist(config, id)),
+  playlist: withId('playlist', (id) => markdown.generatorPlaylist(id)),
+  'output-playlist': withId('playlist', (id) =>
+    display.playlistItem(config, id)
+  ),
+  json: withId('playlist', (id) => jsonFormat.playlistItem(config, id)),
+  'download-playlist': withId('playlist', (id) =>
+    download.playlist(id, program.opts().outputFolder)
+  ),
+  'download-video': withId('video', (id) =>
+    download.video(id, program.opts().outputFolder)
+  ),
   update: () => download.update(),
 }
 

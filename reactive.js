@@ -6,6 +6,7 @@ const display = require('./lib/display')
 const download = require('./lib/download')
 const jsonFormat = require('./lib/jsonFormat')
 const markdown = require('./lib/markdown')
+const youtubeId = require('./lib/youtube-id')
 
 const red = chalk.ansi256(160)
 const prefix = red('›')
@@ -28,6 +29,7 @@ const askId = (kind, minLength) => ({
   name: 'id',
   prefix,
   message: `${kind} ID`,
+  filter: (value) => youtubeId(kind.toLowerCase(), value) ?? '',
   validate: (value) =>
     value.length >= minLength ||
     `Please enter a valid YouTube ${kind.toLowerCase()} ID.`,
