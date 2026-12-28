@@ -110,3 +110,28 @@ test(
     assert.doesNotMatch(stdout, /ypr-default\/%/)
   }
 )
+
+test(
+  'ypr accepts a pasted video address',
+  { skip: process.platform === 'win32' },
+  async () => {
+    const { stdout } = await runYpr(
+      [
+        {
+          question: 'What would you like to do?',
+          keys: DOWN.repeat(5) + ENTER,
+        },
+        {
+          question: 'Video ID',
+          keys: 'https://youtu.be/ZEH30xL2vg4?si=abc' + ENTER,
+        },
+        { question: 'Save to', keys: ENTER },
+      ],
+      { GOOGLE_API_KEY: '' }
+    )
+    assert.match(
+      stdout,
+      /ARG:https:\/\/www\.youtube\.com\/watch\?v=ZEH30xL2vg4\n/
+    )
+  }
+)

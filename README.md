@@ -36,7 +36,7 @@ ypr
 
    <img src="assets/reactive-done.png" width="495" alt="ypr saved a playlist as Markdown">
 
-The ID is part of the YouTube address:
+You can give the ID or paste the whole YouTube address. The ID is this part of it:
 
 | ID       | Where to find it                              |
 | -------- | --------------------------------------------- |

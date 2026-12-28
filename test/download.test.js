@@ -329,3 +329,43 @@ test(
     assert.match(stdout, /✘ Finished with errors\. 1 downloaded/)
   }
 )
+
+test(
+  'yp -D and -d accept a YouTube address in place of an ID',
+  { skip: isWindows },
+  () => {
+    const { status, ytArgs } = runCli([
+      '-D',
+      'https://youtu.be/ZEH30xL2vg4',
+      '-d',
+      'https://www.youtube.com/playlist?list=PLxyz',
+    ])
+    assert.equal(status, 0)
+    assert.deepEqual(
+      ytArgs.filter((arg) => arg.startsWith('https://')),
+      [
+        'https://www.youtube.com/watch?v=ZEH30xL2vg4',
+        'https://www.youtube.com/playlist?list=PLxyz',
+      ]
+    )
+  }
+)
+
+test(
+  'yp skips an address without an ID, runs the rest and exits with 1',
+  { skip: isWindows },
+  () => {
+    const { status, stderr, ytArgs } = runCli([
+      '-D',
+      'https://www.youtube.com/@alincode',
+      '-D',
+      'two',
+    ])
+    assert.equal(status, 1)
+    assert.match(stderr, /No video ID found in https:\/\/www\.youtube/)
+    assert.deepEqual(
+      ytArgs.filter((arg) => arg.startsWith('https://')),
+      ['https://www.youtube.com/watch?v=two']
+    )
+  }
+)
